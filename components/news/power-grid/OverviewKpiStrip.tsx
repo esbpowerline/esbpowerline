@@ -2,7 +2,7 @@
 
 import { PEAK_SERVED_HINT, PEAK_SERVED_NOTE, peakDemandEqualsGeneration } from '@/lib/data/grid/peak-served';
 import { memo, useEffect, useRef, useState } from 'react';
-import { Activity, Droplet, Factory, TrendingDown, Zap } from 'lucide-react';
+import { Activity, Droplet, Factory, Sun, TrendingDown, Zap } from 'lucide-react';
 import { TakaIcon } from '@/components/news/power-grid/shared';
 import {
   DailyBadge,
@@ -219,6 +219,18 @@ export const OverviewKpiStrip = memo(function OverviewKpiStrip({
   // 1,719 MW here against the 1,858 P4's 19:30 row gives). See
   // peakDeficitAtDemand. A null demand (P1 printed none) is a dash, never 0.
   const peakDeficit = peakDeficitAtDemand(systemStats, hourlyLoadData);
+
+  // On a day PGCB sheds nothing at the evening peak it prints demand equal to
+  // generation (13 Nov 2026 onward, every day), and the second tile repeated
+  // the first figure for figure. The tile then carries P1's day peak instead —
+  // a published figure at a different instant, which says how far the evening
+  // climbed above midday. Evening-peak demand stays in the briefing, so nothing
+  // PGCB printed leaves the strip. Only when the day peak was printed; a null
+  // keeps the demand tile rather than inventing a figure.
+  const showDayPeak = peakDemandEqualsGeneration(systemStats) && systemStats.dayPeakGen != null;
+  const dayPeakGen = systemStats.dayPeakGen;
+  const eveningAboveDayMw =
+    dayPeakGen != null ? Math.round(systemStats.eveningPeakGen - dayPeakGen) : null;
   const peakDeficitMw = peakDeficit.mw;
   const eveningDemand = systemStats.eveningPeakDemand;
   const shedSharePct =
@@ -372,19 +384,31 @@ export const OverviewKpiStrip = memo(function OverviewKpiStrip({
       </GridKpiCell>
 
       <GridKpiCell
-        icon={Activity}
+        icon={showDayPeak ? Sun : Activity}
         label={
           <>
             {/* P1's row, in full — the same reasoning as the generation tile
-                beside it. The value is `eveningPeakDemand`. */}
-            Evening Peak Demand
+                beside it. The value is `eveningPeakDemand`, or P1's day peak on
+                a no-shed day (see showDayPeak). */}
+            {showDayPeak ? 'Day Peak Generation' : 'Evening Peak Demand'}
             <DailyBadge />
           </>
         }
         // Null where P1 printed no evening-peak demand. The parser used to copy
         // generation into it, which made Peak Deficit read 0 MW by construction.
-        value={eveningDemand == null ? '— MW' : `${formatNumber(Math.round(eveningDemand))} MW`}
+        value={
+          showDayPeak
+            ? `${formatNumber(Math.round(dayPeakGen!))} MW`
+            : eveningDemand == null ? '— MW' : `${formatNumber(Math.round(eveningDemand))} MW`
+        }
         hint={
+          showDayPeak ? (
+            <span className="block">
+              {systemStats.peakTimes?.dayPeakGen ? `at ${systemStats.peakTimes.dayPeakGen} · ` : ''}
+              evening peak {eveningAboveDayMw != null && eveningAboveDayMw >= 0 ? '+' : ''}
+              {formatNumber(eveningAboveDayMw ?? 0)} MW
+            </span>
+          ) : (
           <>
             <GridKpiTrend
               current={systemStats.eveningPeakDemand}
@@ -399,17 +423,25 @@ export const OverviewKpiStrip = memo(function OverviewKpiStrip({
               <span className="block mt-0.5">{PEAK_SERVED_HINT}</span>
             )}
           </>
+          )
         }
         active={activeKpiTooltip === 'demand'}
         align="right"
         provenance="P"
         onToggle={() => toggleKpiTooltip('demand')}
-        tooltipTitle="Demand Briefing"
+        tooltipTitle={showDayPeak ? 'Peak Briefing' : 'Demand Briefing'}
         tooltipIcon={Activity}
         tooltipAccent="text-amber-500"
         widthClass="w-72 md:w-[19rem]"
       >
         <GridKpiTooltipBody>
+          {showDayPeak && (
+            <GridKpiTooltipRow
+              provenance="P"
+              label="Day Peak Gen:"
+              value={`${formatNumber(Math.round(dayPeakGen!))} MW${systemStats.peakTimes?.dayPeakGen ? ` at ${systemStats.peakTimes.dayPeakGen}` : ''}`}
+            />
+          )}
           <GridKpiTooltipRow
             provenance="P"
             label="Evening Peak Demand:"
