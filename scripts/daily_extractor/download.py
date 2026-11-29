@@ -213,10 +213,26 @@ def petrobangla_report_index() -> dict[str, str]:
     index: dict[str, str] = {}
     for row in re.findall(r"<tr\b.*?</tr>", doc, re.S):
         pdf = re.search(r"https://objectstorage\S+?\.pdf", row)
-        stamp = re.search(r"(\d{2})-(\d{2})-(\d{4})", row)
-        if not pdf or not stamp:
+        if not pdf:
             continue
-        d, m, y = stamp.groups()
+        # Keyed by the slot's own title ("25.11.26"), not the upload date
+        # ("26-11-2026") printed beside it. Petrobangla often uploads two slots
+        # on one day, and keyed by upload date the second shadowed the first:
+        # slots 25.11.26 and 26.11.26 both went up on 26 Nov 2026, 28.11.26 and
+        # 29.11.26 both on 29 Nov, so the 24->25 and 27->28 windows were never
+        # fetched although both PDFs were listed and stated their windows
+        # ("Date : 24-25", "Date : 27-28"). The upload date is only a fallback
+        # for a row with no title. download_petrobangla still accepts a PDF
+        # only on its own header, so the key stays a hint, never a claim.
+        title = re.search(r"(?<![\d.])(\d{2})\.(\d{2})\.(\d{2})(?![\d.])", row)
+        stamp = re.search(r"(\d{2})-(\d{2})-(\d{4})", row)
+        if title:
+            d, m, yy = title.groups()
+            y = f"20{yy}"
+        elif stamp:
+            d, m, y = stamp.groups()
+        else:
+            continue
         index.setdefault(f"{y}-{m}-{d}", pdf.group(0))
     return index
 
