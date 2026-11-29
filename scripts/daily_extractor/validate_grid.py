@@ -92,7 +92,7 @@ def validate_grid_daily(data: dict, iso_date: str) -> ValidationResult:
     if hourly is not None:
         if not isinstance(hourly, list):
             errors.append("hourlyLoadData must be an array when present")
-        elif len(hourly) not in (24, 25):
+        elif len(hourly) not in (24, 25, 26):
             # 25 is PGCB's own row set, not a defect: the 24 hours plus the
             # evening-peak half hour (19:30 on 2026-08-07 through 08-10), which
             # parse_daily_reports keeps deliberately rather than dropping the
@@ -101,7 +101,12 @@ def validate_grid_daily(data: dict, iso_date: str) -> ValidationResult:
             # all — so a flat `!= 24` rejected days PGCB published normally. Worse,
             # it sat on an `else` that skipped every per-row check below, leaving
             # exactly those days unvalidated.
-            errors.append(f"hourlyLoadData must have 24 or 25 rows (got {len(hourly)})")
+            #
+            # Since b525d3199 (2026-11-25) P4 is read whole: 24 hours plus BOTH
+            # peak samples, 18:30 and 19:30 — 26 rows. The old 24-or-25 count
+            # rejected every day from 2026-11-24 on and stalled the Pi. The rule
+            # now allows 26; the duplicate-time check below still guards it.
+            errors.append(f"hourlyLoadData must have 24 to 26 rows (got {len(hourly)})")
         else:
             times = set()
             for i, row in enumerate(hourly):
