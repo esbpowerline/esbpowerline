@@ -78,7 +78,24 @@ export function CompanyAccountsPanel({ chartTheme, initialCompany = 'bpdb' }: { 
     y,
   }));
   const rows = FIGURE_ROWS.filter((r) => ys.some((y) => y.figures[r.key]));
-  const opKeys = Object.keys(OPERATING_LABELS).filter((k) => ys.some((y) => y.operating?.[k]));
+  // One row per (measure, unit as printed): a few reports switch units between
+  // years (BAPEX gas MMscm → MMcf, APSCL generation printed in kWh), and no
+  // conversion factor is stated, so unlike units never share a row.
+  const opRows = useMemo(() => {
+    const keys = [...Object.keys(OPERATING_LABELS), ...new Set(ys.flatMap((y) => Object.keys(y.operating ?? {})))];
+    const seen = new Set<string>();
+    const out: { k: string; unit: string | null }[] = [];
+    for (const k of keys) {
+      for (const y of ys) {
+        const f = y.operating?.[k];
+        if (!f) continue;
+        const id = `${k}|${f.unit ?? ''}`;
+        if (!seen.has(id)) { seen.add(id); out.push({ k, unit: f.unit ?? null }); }
+      }
+    }
+    return out;
+  }, [ys]);
+  const opLabel = (k: string) => OPERATING_LABELS[k] ?? k.replace(/_(mmcm|mkwh|pct|mw|km|mva)$/, '').replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
   const withheldYears = company ? company.years.filter((y) => !ys.includes(y)) : [];
 
   const totalYears = AUDITED_SUMMARY.reduce((a, c) => a + c.years, 0);
@@ -275,7 +292,7 @@ export function CompanyAccountsPanel({ chartTheme, initialCompany = 'bpdb' }: { 
             <p className="mt-1.5 px-1 text-[10px] text-muted-foreground">Hover a figure for the line as printed, the raw amount and its page. Hover an opinion for the auditor&apos;s stated basis.</p>
 
             {/* technical / operating */}
-            {opKeys.length > 0 && (
+            {opRows.length > 0 && (
               <>
                 <div className="mt-6 flex items-center gap-1.5 text-[10px] uppercase font-bold text-muted-foreground tracking-wider px-1 mb-1.5">
                   <Gauge className="h-3.5 w-3.5" /> Technical &amp; operating figures, as printed in the annual report
@@ -289,23 +306,21 @@ export function CompanyAccountsPanel({ chartTheme, initialCompany = 'bpdb' }: { 
                       </tr>
                     </thead>
                     <tbody>
-                      {opKeys.map((k) => {
-                        const unit = ys.map((y) => y.operating?.[k]?.unit).find(Boolean);
-                        return (
-                          <tr key={k}>
-                            <td className="sticky left-0 bg-card z-[1] whitespace-nowrap">{OPERATING_LABELS[k]} {unit ? <span className="text-muted-foreground">({unit})</span> : null} <GridProvenanceTag kind="P" /></td>
-                            {ys.map((y) => {
-                              const f = y.operating?.[k];
-                              return (
-                                <td key={y.fy} className="text-right tabular-nums whitespace-nowrap"
-                                  title={f ? `${f.label ? `Printed as “${f.label}”` : ''}${f.raw ? `: ${f.raw}` : ''}${f.page ? ` · page ${f.page}` : ''}${f.confirm ? ` · confirmed by ${f.confirm}` : ''}` : 'Not printed this year'}>
-                                  {f ? fmtOp(f.value) : '—'}
-                                </td>
-                              );
-                            })}
-                          </tr>
-                        );
-                      })}
+                      {opRows.map(({ k, unit }) => (
+                        <tr key={`${k}|${unit ?? ''}`}>
+                          <td className="sticky left-0 bg-card z-[1] whitespace-nowrap">{opLabel(k)} {unit ? <span className="text-muted-foreground">({unit})</span> : null} <GridProvenanceTag kind="P" /></td>
+                          {ys.map((y) => {
+                            const f = y.operating?.[k];
+                            const hit = f && (f.unit ?? null) === unit ? f : null;
+                            return (
+                              <td key={y.fy} className="text-right tabular-nums whitespace-nowrap"
+                                title={hit ? `${hit.label ? `Printed as “${hit.label}”` : ''}${hit.raw ? `: ${hit.raw}` : ''}${hit.page ? ` · page ${hit.page}` : ''}${hit.confirm ? ` · confirmed by ${hit.confirm}` : ''}` : 'Not printed in this unit this year'}>
+                                {hit ? fmtOp(hit.value) : '—'}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      ))}
                     </tbody>
                   </table>
                 </div>

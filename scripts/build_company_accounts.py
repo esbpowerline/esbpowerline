@@ -42,6 +42,36 @@ FIELDS = ['revenue', 'operating_expenses', 'operating_profit', 'finance_cost', '
           'income_tax', 'net_profit', 'total_assets', 'total_liabilities', 'total_equity',
           'cash_and_equivalents', 'government_subsidy']
 
+import re
+
+UNIT_ALIASES = {
+    # Same unit, different spelling. Only exact identities; magnitudes never change.
+    'mkwh': 'MkWh', 'gwh': 'MkWh', 'millionkwh': 'MkWh', 'kwh': 'kWh',
+    'mmcm': 'MMCM', 'millioncubicmeters': 'MMCM', 'millioncubicmetres': 'MMCM', 'millioncubicmeter': 'MMCM',
+    'mmscm': 'MMscm', 'mmcf': 'MMcf', 'millioncubicfeet': 'MMcf', 'mmscf': 'MMscf', 'bcf': 'BCF',
+    'liter': 'litres', 'litre': 'litres', 'liters': 'litres', 'litres': 'litres', 'ltr': 'litres',
+    'thousandliter': 'thousand litres', 'thousandliters': 'thousand litres', 'thousandlitre': 'thousand litres',
+    'thousandlitres': 'thousand litres', 'litresinthousand': 'thousand litres',
+    'kiloliter': 'thousand litres', 'kilolitre': 'thousand litres',
+    'lacliter': 'lakh litres', 'liter(inlac)': 'lakh litres', 'millionliter': 'million litres',
+    'thousandbarrel': 'thousand bbl', 'bbl': 'bbl',
+    'km': 'km', 'kilometre': 'km', 'kilometer': 'km', 'mva': 'MVA', 'mw': 'MW', '%': '%',
+    'nos': 'Nos.', 'number': 'Nos.', 'connections': 'Nos.', 'customers': 'Nos.', 'thousand': 'thousand',
+    'tk/kwh': 'Tk/kWh',
+}
+
+def canon_unit(u):
+    """Printed unit -> one label per real unit. A trailing '(…)' note is dropped
+    from the label (the note stays in unit_printed) unless it carries the unit
+    itself, as in 'Liter (in Lac)'. Unknown spellings are kept as printed."""
+    if not u:
+        return u
+    full = re.sub(r'[\s.]', '', str(u)).lower()
+    if full in UNIT_ALIASES:
+        return UNIT_ALIASES[full]
+    base = re.sub(r'[\s.]', '', re.split(r'\s*\(', str(u))[0]).lower()
+    return UNIT_ALIASES.get(base, u)
+
 def main(src, out):
     years = {}
     for f in sorted(glob.glob(os.path.join(src, '*', '*.json'))):
@@ -71,7 +101,7 @@ def main(src, out):
             if isinstance(v, dict):
                 if v.get('value') is None:
                     continue
-                op[k] = {'value': v['value'], 'unit': v.get('unit'), 'label': v.get('label'), 'raw': v.get('raw'),
+                op[k] = {'value': v['value'], 'unit': canon_unit(v.get('unit')), 'unitPrinted': v.get('unit'), 'label': v.get('label'), 'raw': v.get('raw'),
                          'page': v.get('page'), 'method': v.get('method'), 'confirm': v.get('confirm')}
             else:  # round-1 bare numbers (gas volumes, MMCM)
                 op[k] = {'value': v, 'unit': 'MMCM' if 'mmcm' in k else None, 'label': None, 'raw': None,
