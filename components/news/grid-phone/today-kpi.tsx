@@ -100,6 +100,8 @@ export function TodayKpiStrip() {
   const sumCost = gd.reduce((a, g) => a + (g.cost || 0), 0);
   const billPerKwh = sumGen > 0 ? sumCost / (sumGen * 1e6) : null;
   const unitGap = unit != null && hasFuelCost && billPerKwh != null ? Math.abs(unit - billPerKwh) : null;
+  const importRow = gd.find((g) => g.name === 'Imports');
+  const importBill = importRow?.cost == null ? '—' : `${(importRow.cost / 1e7).toFixed(2)} Cr Tk · ${(importRow.gen ?? 0).toFixed(2)} MKWh`;
   const fuelRate = (n: string) => {
     const r = gd.find((g) => g.name === n)?.unitCost;
     return r == null ? '—' : `${r.toFixed(2)} Tk/kWh`;
@@ -335,7 +337,8 @@ export function TodayKpiStrip() {
                     ...(unitGap != null && unitGap >= 0.005 && billPerKwh != null ? [{ p: 'D' as const, label: 'Bill ÷ generation', value: `${billPerKwh.toFixed(3)} Tk/kWh` }] : []),
                     { p: 'D', label: 'Gas generation cost', value: fuelRate('Gas') },
                     { p: 'D', label: 'HFO generation cost', value: fuelRate('HFO'), bad: true },
-                    { p: 'D', label: 'Cross-border imports', value: fuelRate('Imports') },
+                    // Imports: the published bill only, never a derived Tk/kWh (owner, 2026-12-02).
+                    { p: 'P', label: 'Cross-border import bill', value: importBill },
                   ]}
                 />
                 <p className="gp-taudit">

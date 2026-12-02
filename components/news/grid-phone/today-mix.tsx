@@ -105,9 +105,13 @@ export function TodayCostCard() {
         <div className="gp-rows">
           {/* One fuel's cost — "Total daily cost" read as the day's whole bill. */}
           <Row name={<>Daily cost <span className="gp-u">P</span></>} value={(g.cost! / 1e7).toFixed(2)} small="Crore BDT" />
-          {isNum(g.unitCost) && <Row name={<>Average unit rate <span className="gp-u">D</span></>} value={formatUnitRate(g.unitCost)} small="Tk/kWh" />}
+          {g.name === 'Imports'
+            ? isNum(g.gen) && <Row name={<>Energy imported <span className="gp-u">P</span></>} value={g.gen.toFixed(2)} small="MKWh" />
+            : isNum(g.unitCost) && <Row name={<>Average unit rate <span className="gp-u">D</span></>} value={formatUnitRate(g.unitCost)} small="Tk/kWh" />}
         </div>
-        <p>Unit rate = cost ÷ (gen × 10⁶), calculated here. PGCB prints a cost per fuel, not a rate per fuel.</p>
+        {g.name === 'Imports'
+          ? <p>PGCB publishes the import bill and the energy received. No Tk/kWh is derived for imports: the bill mixes contract capacity and energy charges, so dividing it by one day’s energy would invent a tariff.</p>
+          : <p>Unit rate = cost ÷ (gen × 10⁶), calculated here. PGCB prints a cost per fuel, not a rate per fuel.</p>}
         {/* The block is "Production Cost (Tk.)" on the 2025+ P1 (row 44 of the 23 Nov 2026
             sheet); the older sheet prints it as "Cost of the Consumed Fuel (PDB+Pvt)". */}
         <p className="gp-taudit">PGCB daily report, P1 “Production Cost (Tk.)” block (“Cost of the Consumed Fuel (PDB+Pvt)” on pre-2025 reports) · Restates BPDB fuel economics. Not audited by ESB PowerLine.</p>
@@ -140,7 +144,7 @@ export function TodayCostCard() {
           <div className="gp-subline" style={{ marginTop: 0 }}>
             {sel ? (
               <>
-                <b>{sel.name}</b> {(sel.cost! / 1e7).toFixed(2)} Cr{isNum(sel.unitCost) ? <> · {formatUnitRate(sel.unitCost)} Tk/kWh</> : null}
+                <b>{sel.name}</b> {(sel.cost! / 1e7).toFixed(2)} Cr{sel.name === 'Imports' ? (isNum(sel.gen) ? <> · {sel.gen.toFixed(2)} MKWh</> : null) : isNum(sel.unitCost) ? <> · {formatUnitRate(sel.unitCost)} Tk/kWh</> : null}
               </>
             ) : (
               'Tap a bar to read it'
@@ -153,7 +157,7 @@ export function TodayCostCard() {
                 key={g.name}
                 sw={colour(g)}
                 name={g.name}
-                sub={isNum(g.unitCost) ? `${formatUnitRate(g.unitCost)} Tk/kWh · derived (D)` : 'unit rate not derivable'}
+                sub={g.name === 'Imports' ? (isNum(g.gen) ? `${g.gen.toFixed(2)} MKWh imported · published (P)` : 'published bill') : isNum(g.unitCost) ? `${formatUnitRate(g.unitCost)} Tk/kWh · derived (D)` : 'unit rate not derivable'}
                 value={(g.cost! / 1e7).toFixed(2)}
                 small="Crore BDT"
                 chevron

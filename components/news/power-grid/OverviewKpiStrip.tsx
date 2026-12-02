@@ -179,6 +179,11 @@ export const OverviewKpiStrip = memo(function OverviewKpiStrip({
   // Fuel costs come from the source report or not at all, so a missing one is
   // rendered as an em dash rather than collapsing to zero.
   const hasPublishedFuelCost = generationData.some((g) => g.cost != null);
+  const importRow = generationData.find((g) => g.name === 'Imports');
+  const importBill =
+    importRow?.cost == null
+      ? '—'
+      : `${(importRow.cost / 1e7).toFixed(2)} Cr Tk · ${importRow.gen.toFixed(2)} MKWh`;
   const fuelUnitRate = (name: string) => {
     const rate = generationData.find((g) => g.name === name)?.unitCost;
     return rate == null ? '—' : `${rate.toFixed(2)} Tk/kWh`;
@@ -855,7 +860,9 @@ export const OverviewKpiStrip = memo(function OverviewKpiStrip({
           )}
           <GridKpiTooltipRow provenance="D" label="Gas generation cost:" value={fuelUnitRate('Gas')} />
           <GridKpiTooltipRow provenance="D" label="HFO generation cost:" value={fuelUnitRate('HFO')} valueClass="text-destructive" />
-          <GridKpiTooltipRow provenance="D" label="Cross-border imports:" value={fuelUnitRate('Imports')} />
+          {/* Imports: the published bill only. No derived Tk/kWh (owner, 2026-12-02) —
+              the bill carries contract capacity charges, so a daily quotient misleads. */}
+          <GridKpiTooltipRow provenance="P" label="Cross-border import bill:" value={importBill} />
           <GridKpiTooltipAudit>
             The headline is the production-cost total PGCB prints on P1, and the rate per kWh
             beneath it is P1&rsquo;s own &ldquo;Production Cost per KWHr&rdquo;. PGCB prints no

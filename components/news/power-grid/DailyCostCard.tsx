@@ -128,17 +128,26 @@ export function DailyCostCard({
                                 <span className="text-muted-foreground inline-flex items-center gap-1"><GridProvenanceTag kind="P" />Daily cost:</span>
                                 <span className="font-bold text-foreground">{cr} Crore BDT</span>
                               </div>
-                              <div className="flex justify-between">
-                                <span className="text-muted-foreground inline-flex items-center gap-1"><GridProvenanceTag kind="D" />Average Unit Rate:</span>
-                                <span className="font-bold text-foreground tabular-nums">{formatUnitRate(row.unitCost)} Tk/kWh</span>
-                              </div>
+                              {row.name === 'Imports' ? (
+                                <div className="flex justify-between">
+                                  <span className="text-muted-foreground inline-flex items-center gap-1"><GridProvenanceTag kind="P" />Energy imported:</span>
+                                  <span className="font-bold text-foreground tabular-nums">{row.gen.toFixed(2)} MKWh</span>
+                                </div>
+                              ) : (
+                                <div className="flex justify-between">
+                                  <span className="text-muted-foreground inline-flex items-center gap-1"><GridProvenanceTag kind="D" />Average Unit Rate:</span>
+                                  <span className="font-bold text-foreground tabular-nums">{formatUnitRate(row.unitCost)} Tk/kWh</span>
+                                </div>
+                              )}
                             </div>
                             {/* The old note stated the calculation backwards — cost
                                 was said to be derived from a unit rate, when the
                                 cost is what PGCB publishes and the rate is what we
                                 divide out of it. */}
                             <div className="mt-2 pt-2 border-t border-border/30 text-[9px] md:text-[10px] text-muted-foreground leading-normal italic font-medium">
-                              PGCB publishes this fuel&apos;s cost and its generation. Unit rate = cost ÷ (gen × 10⁶), calculated here.
+                              {row.name === 'Imports'
+                                ? <>PGCB publishes the import bill and the energy received. No Tk/kWh is derived for imports: the bill mixes contract capacity and energy charges, so dividing it by one day&apos;s energy would invent a tariff.</>
+                                : <>PGCB publishes this fuel&apos;s cost and its generation. Unit rate = cost ÷ (gen × 10⁶), calculated here.</>}
                             </div>
                             <div className="mt-2 pt-1.5 border-t border-border/20 text-[8px] md:text-[9px] text-muted-foreground flex flex-col gap-0.5">
                               {/* "Total Daily Cost" above was one fuel's figure read as

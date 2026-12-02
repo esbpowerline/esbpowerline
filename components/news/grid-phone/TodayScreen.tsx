@@ -229,11 +229,11 @@ export function TodayScreen() {
 
       <TodayKpiStrip />
 
-      <TodayLoadNotes />
-
       <TodayMixCard />
 
       <TodayCostCard />
+
+      <TodayLoadNotes />
 
       <TodayForecast />
 
