@@ -159,6 +159,13 @@ export function GridPhoneApp({
   const week = useWeekWindow(allowedHeld, current, 7);
   const prevDate = week.length > 1 ? week[week.length - 2] : null;
   const day = useDay(skipFetch ? null : current);
+  // History (Trends / Macro / Time Machine) does not depend on the day. On a
+  // pending or future day it runs over the newest held day rather than showing
+  // the "still being measured" card in place of the whole screen.
+  const histFallback = tab === 'history' && (!!pendingDay || future) ? newest : null;
+  const histDay = useDay(histFallback);
+  const dd = histFallback ? histDay : day;
+  const ctxDate = histFallback ?? current;
   const weekDays = useDays(week, !skipFetch);
   const need = NEEDS[tab];
   const curve = useCurve(skipFetch ? null : current, !!need.curve);
@@ -350,7 +357,7 @@ export function GridPhoneApp({
 
   let body: ReactNode;
   if (!current) body = <Skeleton />;
-  else if (future) {
+  else if (future && !histFallback) {
     body = (
       <div className="gp-sec gp-lock">
         <h3>{longDate(current)} has not happened yet</h3>
@@ -358,7 +365,7 @@ export function GridPhoneApp({
         {newest && <button className="gp-btn" onClick={() => setDate(newest)}>Go to the latest day</button>}
       </div>
     );
-  } else if (pendingDay) {
+  } else if (pendingDay && !histFallback) {
     body = (
       <div className="gp-sec gp-lock">
         <Icon size={32}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></Icon>
@@ -377,8 +384,8 @@ export function GridPhoneApp({
         <Link className="gp-btn" href={access.signedIn ? '/members/subscription' : '/sign-up'}>{access.signedIn ? 'See plans' : 'Sign up free'}</Link>
       </div>
     );
-  } else if ((day.status === 'loading' || day.status === 'idle' || access.loading) && !day.data) body = <Skeleton />; // idle too: the first frame showed "Report file not loaded yet" before the fetch began
-  else if (!day.data) {
+  } else if ((dd.status === 'loading' || dd.status === 'idle' || access.loading) && !dd.data) body = <Skeleton />; // idle too: the first frame showed "Report file not loaded yet" before the fetch began
+  else if (!dd.data) {
     body = (
       <div className="gp-sec gp-lock">
         <h3>{notHeld ? 'Report has not been released for this day yet' : 'Report file not loaded yet'}</h3>
@@ -392,9 +399,9 @@ export function GridPhoneApp({
     );
   } else {
     const ctx: PhoneData = {
-      date: current,
+      date: ctxDate!,
       latestDate: newest ?? current,
-      day: day.data,
+      day: dd.data,
       prevDate,
       prev: prevDay,
       weekDates: week,
@@ -408,7 +415,7 @@ export function GridPhoneApp({
       monthly: monthly.data,
       access,
       setDate,
-      provenance: describeDayProvenance(current, verificationLedger?.[current]),
+      provenance: describeDayProvenance(ctxDate!, verificationLedger?.[ctxDate!]),
     };
     const screen =
       tab === 'today' ? <TodayScreen /> :

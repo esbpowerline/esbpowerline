@@ -66,6 +66,7 @@ import {
 } from '@/components/news/PowerGridChartUI';
 import { DailyBadge, GridCardFooter, GridProvenanceTag, GridSourceFiles, MonthlyBadge } from '@/components/news/power-grid/GridExplorerUI';
 import { MobileFold } from '@/components/news/power-grid/MobileFold';
+import { CompanyAccountsPanel } from '@/components/news/power-grid/CompanyAccountsPanel';
 import { ChartDataTable, columnOf } from '@/components/news/power-grid/ChartDataTable';
 import { FuelImportCostCard, MacroPressureCard } from '@/components/news/power-grid/MacroPricingDriverCards';
 import { fuelMixTotal as sumFuelMix, sharePct } from '@/lib/data/macro/fuel-mix';
@@ -2126,6 +2127,11 @@ export function MacroTrendsTab({
           {/* Sub-tab 3: Annual Reports (Audited Statements) */}
           {macroSubTab === 'reports' && (
             <div className="space-y-6 grid-explorer-subpanel">
+              {/* Audited accounts of 24 state power and gas companies (2026-12-02),
+                  read from their own statements; the BPDB cost-head view below
+                  keeps its own deeper series. */}
+              <CompanyAccountsPanel chartTheme={chartTheme} />
+
               {/*
                 This banner used to say BPDB's accounts did not reconcile, and named
                 FY24 and FY26 as the worst offenders. Both years were invented, and

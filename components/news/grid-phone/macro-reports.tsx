@@ -7,6 +7,8 @@
  */
 
 import { useState } from 'react';
+import { useChartTheme } from '@/hooks/useChartTheme';
+import { CompanyAccountsPanel } from '@/components/news/power-grid/CompanyAccountsPanel';
 import Link from 'next/link';
 import { PETROBANGLA_STATEMENTS, PETROBANGLA_BALANCE_SHEET, PETROBANGLA_FINANCIALS_PROVENANCE } from '@/lib/data/companies/petrobangla-financials';
 import { formatNumber } from '@/lib/utils';
@@ -134,15 +136,18 @@ function Petrobangla({ win }: { win: MacroWindow }) {
 }
 
 export function MacroReports({ win }: { win: MacroWindow }) {
-  const [company, setCompany] = useState<'bpdb' | 'petrobangla'>('bpdb');
+  const [company, setCompany] = useState<'all' | 'bpdb' | 'petrobangla'>('all');
+  const theme = useChartTheme();
   return (
     <>
       <div className="gp-seg" role="tablist" aria-label="Audited Financial History">
-        {([['bpdb', 'BPDB Power', 'BPDB Power Audited Statements'], ['petrobangla', 'Petrobangla Gas', 'Petrobangla Gas Audited Statements']] as const).map(([id, l, full]) => (
+        {([['all', '24 companies', 'Audited accounts of 24 state power and gas companies'], ['bpdb', 'BPDB costs', 'BPDB Power Audited Statements'], ['petrobangla', 'Petrobangla', 'Petrobangla Gas Audited Statements']] as const).map(([id, l, full]) => (
           <button key={id} role="tab" aria-selected={company === id} aria-label={full} className={company === id ? 'is-on' : ''} onClick={() => setCompany(id)}>{l}</button>
         ))}
       </div>
-      {company === 'bpdb' ? <Bpdb win={win} /> : <Petrobangla win={win} />}
+      {company === 'all' ? (
+        <div className="grid-explorer gp-host"><CompanyAccountsPanel chartTheme={theme} /></div>
+      ) : company === 'bpdb' ? <Bpdb win={win} /> : <Petrobangla win={win} />}
     </>
   );
 }

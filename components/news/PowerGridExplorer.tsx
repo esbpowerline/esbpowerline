@@ -746,6 +746,11 @@ export function PowerGridExplorer({
   const [activeTab, setActiveTab] = useState<'overview' | 'gen' | 'gas' | 'imports' | 'renewables' | 'transmission' | 'regional' | 'macro' | 'plants' | 'timemachine'>(
     urlBoot?.tab ?? 'overview',
   );
+  // Macro Trends, Technical Info and the Time Machine do not depend on the day:
+  // the pending/future panel must not replace them. Since the explorer opens on
+  // today (2026-12-02), today is usually pending, and gating these hid Macro
+  // Trends entirely until PGCB filed.
+  const dayIndependentTab = activeTab === 'macro' || activeTab === 'transmission' || activeTab === 'timemachine';
   
   const { scrollAfterTabPick, tabPickedRef } = useTabScroll();
 
@@ -1638,8 +1643,8 @@ export function PowerGridExplorer({
             before every other state and instead of the tab panels: there is
             nothing to draw, and the reader's question is why the newest day
             is not here. */}
-        {pendingForSelected && <PendingDayPanel pending={pendingForSelected} />}
-        {selectedIsFuture && <FutureDatePanel isoDate={selectedDate} />}
+        {pendingForSelected && !dayIndependentTab && <PendingDayPanel pending={pendingForSelected} />}
+        {selectedIsFuture && !dayIndependentTab && <FutureDatePanel isoDate={selectedDate} />}
 
         {!noDayToRender && isDataMissing && !activeData && (
           <div className="grid-explorer-panel space-y-6">
@@ -1749,7 +1754,7 @@ export function PowerGridExplorer({
         </div>
       )}
 
-      {!isDataMissing && !noDayToRender && activeTab === 'transmission' && (
+      {activeTab === 'transmission' && (
         <TechnicalInfoTab
           selectedDate={selectedDate}
           tierLockRequired={tierLockRequired}
@@ -1772,7 +1777,7 @@ export function PowerGridExplorer({
           around it. */}
       {activeTab === 'timemachine' && <TimeMachineTab />}
 
-      {!isDataMissing && !noDayToRender && activeTab === 'macro' && (
+      {activeTab === 'macro' && (
         <MacroTrendsTab
           macroSubTab={macroSubTab}
           handleSubTabClick={handleSubTabClick}

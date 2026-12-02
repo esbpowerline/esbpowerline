@@ -6,7 +6,7 @@ arithmetic tie in the statement itself; nothing is inferred. This script only
 reshapes: it drops local file paths, keeps the publisher's own PDF URL, and
 rounds crore to two places for display while keeping the raw printed string.
 
-Usage: python -I scripts/build_company_accounts.py <extracted-dir> <out.json>
+Usage: python -I scripts/build_company_accounts.py <extracted-dir> public/data/company-accounts lib/data/companies/audited-accounts-summary.json
 """
 import glob, json, os, sys
 
@@ -64,7 +64,18 @@ def main(src, out):
                 'page': v.get('page'),
                 'method': 'visual' if agree == 'visual' else ('ocr' if isinstance(agree, str) and agree.startswith('ocr') else 'text'),
             }
-        op = {k: v for k, v in (j.get('operating') or {}).items() if v is not None}
+        op = {}
+        for k, v in (j.get('operating') or {}).items():
+            if v is None:
+                continue
+            if isinstance(v, dict):
+                if v.get('value') is None:
+                    continue
+                op[k] = {'value': v['value'], 'unit': v.get('unit'), 'label': v.get('label'), 'raw': v.get('raw'),
+                         'page': v.get('page'), 'method': v.get('method'), 'confirm': v.get('confirm')}
+            else:  # round-1 bare numbers (gas volumes, MMCM)
+                op[k] = {'value': v, 'unit': 'MMCM' if 'mmcm' in k else None, 'label': None, 'raw': None,
+                         'page': None, 'method': None, 'confirm': None}
         checks = [{'name': c['name'], 'ok': c['ok']} for c in j.get('checks', []) if c.get('ok') is not None]
         src_ = j.get('source') or {}
         years.setdefault(slug, []).append({
@@ -78,10 +89,30 @@ def main(src, out):
     for slug, (name, short, sector) in COMPANIES.items():
         ys = sorted(years.get(slug, []), key=lambda y: y['fy'])
         companies.append({'slug': slug, 'name': name, 'short': short, 'sector': sector, 'years': ys})
-    json.dump({'generated': 'scripts/build_company_accounts.py', 'companies': companies},
-              open(out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    # One file per company, fetched by the Grid Explorer when that company is opened.
+    os.makedirs(out, exist_ok=True)
+    for c in companies:
+        json.dump(c, open(os.path.join(out, f"{c['slug']}.json"), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # Slim summary for client components (Grid Explorer): no per-figure detail.
+    summary = []
+    for c in companies:
+        ys = [y for y in c['years'] if y['status'] in ('ok', 'flagged')]
+        last = ys[-1] if ys else None
+        g = lambda y, k: (y['figures'].get(k) or {}).get('crore') if y else None
+        summary.append({
+            'slug': c['slug'], 'short': c['short'], 'name': c['name'], 'sector': c['sector'],
+            'years': len(ys), 'firstFy': ys[0]['fy'] if ys else None, 'lastFy': last['fy'] if last else None,
+            'latest': None if not last else {
+                'fy': last['fy'], 'revenue': g(last, 'revenue'), 'netProfit': g(last, 'net_profit'),
+                'totalAssets': g(last, 'total_assets'), 'opinion': last['opinion'], 'auditor': last['auditor'],
+            },
+            'netProfit': [{'fy': y['fy'], 'v': g(y, 'net_profit')} for y in ys],
+        })
+    sp = sys.argv[3]
+    json.dump({'generated': 'scripts/build_company_accounts.py', 'companies': summary},
+              open(sp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     n = sum(len(c['years']) for c in companies)
-    print(f'{len(companies)} companies, {n} company-years -> {out}')
+    print(f'{len(companies)} companies, {n} company-years -> {out}/, summary -> {sp}')
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
