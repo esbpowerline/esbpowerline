@@ -24,11 +24,7 @@ import { type ChartTheme } from '@/hooks/useChartTheme';
 import type { GridDailyData } from '@/lib/data/grid/types';
 import { axisTickStyle, chartGridProps } from '@/lib/data/grid/chart-axis';
 import { getLatestMonthlyDateKey } from '@/lib/data/companies/pgcb';
-import {
-  usePgcbMonthlyEvents,
-  usePgcbMonthlyRecord,
-  usePgcbMonthlySeries,
-} from '@/lib/data/companies/usePgcbMonthly';
+import { usePgcbMonthlyEvents, usePgcbMonthlyRecord, usePgcbMonthlySeries } from '@/lib/data/companies/usePgcbMonthly';
 import { PgcbMonthlyDetail } from '@/components/news/power-grid/PgcbMonthlyDetail';
 import { bpdbAuditedFinancials, BPDB_FINANCIALS_COVERAGE_NOTE } from '@/lib/data/companies/bpdb';
 import { macroTariffData, LATEST_BPDB_AUDIT, BERC_BULK_RANGE } from '@/lib/data/macro/tariff';
@@ -2127,11 +2123,7 @@ export function MacroTrendsTab({
           {/* Sub-tab 3: Annual Reports (Audited Statements) */}
           {macroSubTab === 'reports' && (
             <div className="space-y-6 grid-explorer-subpanel">
-              {/* Audited accounts of 24 state power and gas companies (2026-12-02),
-                  read from their own statements; the BPDB cost-head view below
-                  keeps its own deeper series. */}
               <CompanyAccountsPanel chartTheme={chartTheme} />
-
               {/*
                 This banner used to say BPDB's accounts did not reconcile, and named
                 FY24 and FY26 as the worst offenders. Both years were invented, and
