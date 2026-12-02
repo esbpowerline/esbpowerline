@@ -6,6 +6,7 @@ import { EVENT_STUDIES } from '@/lib/data/analysis/event-registry';
 import { IS_DEMO } from '@/lib/magazine-demo-issue';
 import { getLatestAvailableDate, availableDates } from '@/lib/data/grid/available-dates';
 import { slugify } from '@/lib/utils';
+import { AUDITED_COMPANIES } from '@/lib/data/companies/audited-accounts';
 import { latestContentChange } from '@/lib/category-content';
 
 export const revalidate = 3600; // revalidate sitemap every hour
@@ -194,6 +195,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // lastmod is when the newest BERC notice took effect: the page changes then, and only then.
     { url: `${baseUrl}/lpg-price`, lastModified: new Date(CURRENT_LPG_NOTICE.effectiveFrom), changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/annual-reports/financials`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/annual-reports`, changeFrequency: 'monthly', priority: 0.7 },
+    ...AUDITED_COMPANIES.map((c) => ({ url: `${baseUrl}/annual-reports/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${baseUrl}/about`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${baseUrl}/contact`, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${baseUrl}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
