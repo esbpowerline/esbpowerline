@@ -57,46 +57,50 @@ function daysBetween(fromIso: string, toIso: string): number {
   return Math.round((b - a) / DAY_MS);
 }
 
+/** Upper bound on generated days, so a dead archive cannot grow the picker without limit. */
+const MAX_PENDING = 62;
+
+const NOTE_IN_PROGRESS =
+  'This energy day is still running. PGCB measures midnight to midnight and files the report ' +
+  'the following morning, so no figures exist for it yet — here or anywhere.';
+const NOTE_DUE =
+  'This energy day is complete and its report is due from PGCB this morning. ' +
+  'The figures appear here as soon as it is filed.';
+const NOTE_NOT_IN_ARCHIVE =
+  'This energy day is complete, but its report has not reached the archive yet. ' +
+  'The figures appear here as soon as it is filed and processed.';
+
 /**
- * Days between the newest held day and today, or none when the archive is
- * behind. Never more than two entries: yesterday, whose report is due this
- * morning, and today, which is still being measured.
+ * Every day after the newest held day, up to and including today (Dhaka).
+ *
+ * The explorer keeps the calendar's day, the way a clock does: at midnight
+ * Dhaka time a new day opens whether or not data has arrived (owner,
+ * 2026-12-02). Until then this stopped at the newest held day whenever the
+ * archive fell more than a day behind, which left the explorer "stuck" in the
+ * previous month. Days older than yesterday no longer say PGCB owes them —
+ * that would blame the publisher for a gap that may be ours — they say the
+ * report has not reached the archive.
  */
 export function pendingDays(latestHeld: string | null | undefined, now: Date = new Date()): PendingDay[] {
   if (!latestHeld) return [];
   const today = bstToday(now);
-  // The newest day that can exist anywhere, publisher included.
-  const newestPossible = shift(today, -1);
+  const yesterday = shift(today, -1);
+  // The archive holds a day that has not finished: a data problem, not a gap.
+  if (latestHeld > today) return [];
 
-  const behind = daysBetween(latestHeld, newestPossible);
-  // Ahead of the calendar, or so far behind that the gap is ours: say nothing
-  // here. A negative value means the archive holds a day that has not finished,
-  // which is a data problem and not something to paper over with a tile.
-  if (behind < 0 || behind > 1) return [];
+  let start = shift(latestHeld, 1);
+  if (daysBetween(start, today) >= MAX_PENDING) start = shift(today, -(MAX_PENDING - 1));
 
   const out: PendingDay[] = [];
-  for (let d = shift(latestHeld, 1); d <= today; d = shift(d, 1)) {
-    if (d === today) {
-      out.push({
-        date: d,
-        status: 'in-progress',
-        publisher: 'PGCB',
-        dueDate: shift(d, 1),
-        note:
-          'This energy day is still running. PGCB measures midnight to midnight and files the report ' +
-          'the following morning, so no figures exist for it yet — here or anywhere.',
-      });
-    } else {
-      out.push({
-        date: d,
-        status: 'awaiting',
-        publisher: 'PGCB',
-        dueDate: shift(d, 1),
-        note:
-          'This energy day is complete and its report is due from PGCB. It has not been filed yet. ' +
-          'The archive is current; the figures are not published.',
-      });
-    }
+  for (let d = start; d <= today; d = shift(d, 1)) {
+    const inProgress = d === today;
+    out.push({
+      date: d,
+      status: inProgress ? 'in-progress' : 'awaiting',
+      publisher: 'PGCB',
+      dueDate: shift(d, 1),
+      note: inProgress ? NOTE_IN_PROGRESS : d === yesterday ? NOTE_DUE : NOTE_NOT_IN_ARCHIVE,
+    });
   }
   return out;
 }

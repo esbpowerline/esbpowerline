@@ -37,6 +37,8 @@ export function PowerGridExplorerClient(props: {
   initialLines?: Array<{ name: string; status: string; capacity: string; owner: string; load: number }>;
   prefetchedDailyReports?: Record<string, GridDailyData>;
   latestDate?: string;
+  /** Dhaka's date at render time. */
+  today?: string;
   /** Days published without a deploy; absent from the compiled catalog. */
   runtimeDates?: string[];
   verificationLedger?: Record<string, LedgerDay>;
@@ -64,6 +66,7 @@ export function PowerGridExplorerClient(props: {
         prefetchedDailyReports={props.prefetchedDailyReports}
         urlBoot={urlBoot}
         serverLatestDate={props.latestDate}
+        serverToday={props.today}
         runtimeDates={props.runtimeDates}
         verificationLedger={props.verificationLedger}
       />

@@ -23,6 +23,7 @@ import { useGridTierAccess } from '@/hooks/useGridTierAccess';
 import { backlogBadge } from '@/lib/data/grid/backlog-badge';
 import { describeDayProvenance, type LedgerDay } from '@/lib/data/grid/verification-ledger';
 import { isBeyondToday, pendingDayFor, pendingDays } from '@/lib/data/grid/pending-days';
+import { useDhakaToday, nowFor } from '@/lib/data/grid/use-dhaka-today';
 import { tabAvailability } from '@/lib/data/grid/tab-availability';
 import { findEventStudyForDate } from '@/lib/data/analysis/event-registry';
 import { getTierStatusMessage } from '@/lib/membership/grid-access-messaging';
@@ -98,6 +99,7 @@ const Icon = ({ children, size = 22 }: { children: ReactNode; size?: number }) =
 
 export function GridPhoneApp({
   latestDate,
+  today: serverToday,
   runtimeDates = [],
   initialTab = 'today',
   initialDate,
@@ -106,6 +108,7 @@ export function GridPhoneApp({
   onClassic,
 }: {
   latestDate?: string;
+  today?: string;
   runtimeDates?: string[];
   initialTab?: PhoneTab;
   initialDate?: string;
@@ -121,7 +124,9 @@ export function GridPhoneApp({
   }, [access.loading, access.tier, latestDate]);
 
   const heldDates = useMemo(() => Array.from(new Set([...availableDates, ...runtimeDates])).sort(), [runtimeDates]);
-  const pending = useMemo(() => pendingDays(heldDates[heldDates.length - 1] ?? null), [heldDates]);
+  // Dhaka's calendar day; a new one opens at 12 AM whether or not data has come.
+  const today = useDhakaToday(serverToday);
+  const pending = useMemo(() => pendingDays(heldDates[heldDates.length - 1] ?? null, nowFor(today)), [heldDates, today]);
   const allDates = useMemo(() => Array.from(new Set([...heldDates, ...pending.map((d) => d.date)])).sort(), [heldDates, pending]);
   const allowed = useMemo(() => {
     const ok = access.filterDates(heldDates);
@@ -131,8 +136,9 @@ export function GridPhoneApp({
   const newest = allowedHeld[allowedHeld.length - 1] ?? latestDate ?? heldDates[heldDates.length - 1] ?? null;
 
   const [date, setDate] = useState<string | null>(initialDate ?? null);
-  const current = date ?? newest;
-  const pendingDay = current ? pendingDayFor(current, heldDates[heldDates.length - 1] ?? null) : null;
+  // No date picked: follow today (rolls over at midnight by itself).
+  const current = date ?? today;
+  const pendingDay = current ? pendingDayFor(current, heldDates[heldDates.length - 1] ?? null, nowFor(today)) : null;
   const future = current ? isBeyondToday(current) : false;
   const notHeld = !!current && !heldDates.includes(current);
   const locked = current && !pendingDay && !future ? !access.loading && !access.canAccessDate(current) : false;

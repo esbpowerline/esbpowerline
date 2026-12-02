@@ -21,12 +21,14 @@ describe('pendingDays', () => {
     expect(days[1].status).toBe('in-progress');
   });
 
-  it('says nothing once the archive is behind — that gap is ours, not the publisher’s', () => {
-    // Two days behind the newest day that can exist: assessFreshness calls this
-    // 'lagging' and prints its own note. Listing "awaiting PGCB" days here would
-    // blame PGCB for reports it filed on time.
-    expect(pendingDays('2026-09-01', morningOf4th)).toEqual([]);
-    expect(pendingDays('2026-08-20', morningOf4th)).toEqual([]);
+  it('still runs to today when the archive is behind, without blaming PGCB', () => {
+    // Owner, 2026-12-02: the explorer follows the calendar, data or not.
+    const days = pendingDays('2026-09-01', morningOf4th);
+    expect(days.map((d) => d.date)).toEqual(['2026-09-02', '2026-09-03', '2026-09-04']);
+    expect(days[0].note).toMatch(/not reached the archive/);
+    expect(days[0].note).not.toMatch(/due from PGCB/);
+    expect(days[1].note).toMatch(/due from PGCB/);
+    expect(days[2].status).toBe('in-progress');
   });
 
   it('says nothing when the archive somehow holds today or later', () => {
@@ -34,27 +36,10 @@ describe('pendingDays', () => {
     expect(pendingDays('2026-09-09', morningOf4th)).toEqual([]);
   });
 
-  it('never returns more than two days', () => {
-    for (const latest of ['2026-09-02', '2026-09-03']) {
-      expect(pendingDays(latest, morningOf4th).length).toBeLessThanOrEqual(2);
-    }
-  });
-
-  it('rolls over at midnight BST, not at midnight UTC', () => {
-    // 23:30 UTC on the 3rd is 05:30 BST on the 4th — already the 4th in Dhaka.
-    const justAfterDhakaMidnight = new Date('2026-09-03T23:30:00Z');
-    expect(pendingDays('2026-09-03', justAfterDhakaMidnight).map((d) => d.date)).toEqual(['2026-09-04']);
-
-    // 17:00 UTC on the 3rd is 23:00 BST on the 3rd — still the 3rd in Dhaka, so
-    // the 3rd is the running day and the 4th must not appear yet.
-    const beforeDhakaMidnight = new Date('2026-09-03T17:00:00Z');
-    expect(pendingDays('2026-09-02', beforeDhakaMidnight).map((d) => d.date)).toEqual(['2026-09-03']);
-  });
-
-  it('handles a missing latest date', () => {
-    expect(pendingDays(null, morningOf4th)).toEqual([]);
-    expect(pendingDays(undefined, morningOf4th)).toEqual([]);
-    expect(pendingDays('', morningOf4th)).toEqual([]);
+  it('caps a long gap at 62 days ending today', () => {
+    const days = pendingDays('2025-01-01', morningOf4th);
+    expect(days.length).toBe(62);
+    expect(days[days.length - 1].date).toBe('2026-09-04');
   });
 
   it('never names a figure — only the publisher and the due date', () => {

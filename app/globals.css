@@ -3988,36 +3988,38 @@ button.public-nav-bar__pill-btn--paired,
     white-space: normal;
   }
 
-  /* EN â€” full Home label; Search icon-only; locale EN/BN never clipped */
-  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__home.public-nav-bar__pill-btn--paired {
-    width: auto;
-    min-width: 4.75rem;
-    max-width: none;
-    flex: 1 1 auto;
-    justify-content: flex-start;
+  /* EN — mirrors the right cluster (2026-12-02, after EN/BN left the nav):
+     Home takes Login's footprint, Search takes the theme track's, both pills
+     carry icon + label laid out the way the Login pill is. */
+  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__home.public-nav-bar__pill-btn--paired,
+  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__search-pill.public-nav-bar__pill-btn--paired {
+    display: grid;
+    grid-template-columns: var(--nav-paired-avatar) minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    column-gap: 0.25rem;
+    padding: 0 var(--nav-swatch-inset);
+    flex: 0 0 auto;
   }
 
-  html:not(.locale-bn)
-    .public-nav-bar__start-cluster
-    .public-nav-bar__home
-    .public-nav-bar__pill-label {
+  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__home.public-nav-bar__pill-btn--paired {
+    width: var(--nav-paired-pill-w);
+    min-width: var(--nav-paired-pill-w);
+    max-width: var(--nav-paired-pill-w);
+  }
+
+  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__search-pill.public-nav-bar__pill-btn--paired {
+    width: var(--nav-swatch-track-w);
+    min-width: var(--nav-swatch-track-w);
+    max-width: var(--nav-swatch-track-w);
+  }
+
+  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__pill-btn--paired .public-nav-bar__pill-label {
+    display: block;
     flex: 0 0 auto;
     overflow: visible;
     text-overflow: unset;
-    white-space: normal;
-  }
-
-  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__search-pill {
-    width: var(--nav-paired-pill-h);
-    min-width: var(--nav-paired-pill-h);
-    max-width: var(--nav-paired-pill-h);
-    flex: 0 0 var(--nav-paired-pill-h);
-    padding: 0;
-    justify-content: center;
-  }
-
-  html:not(.locale-bn) .public-nav-bar__start-cluster .public-nav-bar__pill-label--search {
-    display: none;
+    white-space: nowrap;
   }
 
   .public-nav-bar__utility-cluster .public-nav-bar__account-pill.public-nav-bar__pill-btn--paired {

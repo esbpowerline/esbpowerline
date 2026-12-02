@@ -11,6 +11,7 @@ import { getLatestAvailableDate, availableDates } from '@/lib/data/grid/availabl
 import { getRuntimeOnlyDates } from '@/lib/data/grid/available-dates.server';
 import { getLedgerSummaries } from '@/lib/data/grid/verification-ledger.server';
 import { Activity } from 'lucide-react';
+import { bstToday } from '@/lib/data/grid/ingest-freshness';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { safeJsonLd } from '@/lib/json-ld';
@@ -112,6 +113,8 @@ export default async function PowerGridExplorerPage() {
   // line the day in front of them falls on.
   const verificationLedger = getLedgerSummaries();
   const grid = normalizeGridSettings(settings);
+  // Dhaka's calendar day at render; the explorer opens on it and rolls at midnight.
+  const today = bstToday();
   const latestDate =
     runtimeDates.length > 0
       ? runtimeDates[runtimeDates.length - 1]
@@ -252,6 +255,7 @@ export default async function PowerGridExplorerPage() {
           initialLines={grid.gridLines}
           prefetchedDailyReports={prefetchedDailyReports}
           latestDate={latestDate ?? undefined}
+          today={today}
           runtimeDates={runtimeDates}
           verificationLedger={verificationLedger}
         />
@@ -260,7 +264,7 @@ export default async function PowerGridExplorerPage() {
       {/* Below 768px the explorer opens as a full-screen phone app over this
           page; the page itself is unchanged and stays what crawlers read. */}
       <PhoneBootShell />
-      <GridPhoneGate latestDate={latestDate ?? undefined} runtimeDates={runtimeDates} verificationLedger={verificationLedger} />
+      <GridPhoneGate latestDate={latestDate ?? undefined} today={today} runtimeDates={runtimeDates} verificationLedger={verificationLedger} />
 
       <MemberToolsPanel latestDate={latestDate ?? undefined} earliestDate={availableDates[0]} />
 

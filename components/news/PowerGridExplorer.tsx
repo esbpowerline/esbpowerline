@@ -50,6 +50,7 @@ import { dateRequestable, setDateGuard } from '@/lib/data/grid/client-date-windo
 import { loadNoSourceDays } from '@/lib/data/grid/no-source-days.client';
 import { isoDateToLegacy } from '@/lib/data/grid/date-utils';
 import { pendingDays, isBeyondToday, type PendingDay } from '@/lib/data/grid/pending-days';
+import { useDhakaToday, nowFor } from '@/lib/data/grid/use-dhaka-today';
 import { backlogBadge } from '@/lib/data/grid/backlog-badge';
 import { PendingDayPanel, FutureDatePanel, AbsentFiguresStrip } from '@/components/news/power-grid/PendingDayPanel';
 import { useUnitCostAuthentication } from '@/components/news/power-grid/useUnitCostAuthentication';
@@ -146,6 +147,8 @@ interface PowerGridExplorerProps {
   urlBoot?: GridExplorerUrlBoot;
   prefetchedDailyReports?: Record<string, GridDailyData>;
   serverLatestDate?: string;
+  /** Dhaka's date when the server rendered, so hydration matches the HTML. */
+  serverToday?: string;
   /**
    * Days published from the admin panel since the last deploy. `availableDates`
    * is compiled into this bundle at build time and cannot know about them, so
@@ -228,6 +231,7 @@ export function PowerGridExplorer({
   urlBoot,
   prefetchedDailyReports,
   serverLatestDate,
+  serverToday,
   runtimeDates,
   verificationLedger,
 }: PowerGridExplorerProps = {}) {
@@ -250,7 +254,9 @@ export function PowerGridExplorer({
   // the newest day actually HELD — every tier bound is anchored to it and must
   // not move — so these are carried alongside rather than folded into it.
   // Empty whenever the archive is behind; see pending-days.ts for why.
-  const pending = useMemo(() => pendingDays(latestDate), [latestDate]);
+  // The calendar's day in Dhaka; turns over by itself at 12 AM.
+  const today = useDhakaToday(serverToday);
+  const pending = useMemo(() => pendingDays(latestDate, nowFor(today)), [latestDate, today]);
   const pendingByDate = useMemo(() => new Map(pending.map((p) => [p.date, p])), [pending]);
 
   // Date Selection States
@@ -268,7 +274,9 @@ export function PowerGridExplorer({
     return [...merged].sort();
   }, [runtimeDates, pending]);
 
-  const bootDate = urlBoot?.date ?? latestDate;
+  // The explorer opens on today, like a clock, whether or not today's data is in
+  // (owner, 2026-12-02). A deep link still wins.
+  const bootDate = urlBoot?.date ?? today;
 
   useMemo(() => {
     if (prefetchedDailyReports) seedDailyReportCache(prefetchedDailyReports);
@@ -276,6 +284,14 @@ export function PowerGridExplorer({
   }, [prefetchedDailyReports]);
 
   const [selectedDate, setSelectedDate] = useState<string>(bootDate);
+  // At midnight, a reader still on the old "today" moves to the new one; a reader
+  // who picked another day stays where they are.
+  const prevToday = useRef(today);
+  useEffect(() => {
+    const was = prevToday.current;
+    prevToday.current = today;
+    if (was !== today && !urlBoot?.date) setSelectedDate((cur) => (cur === was ? today : cur));
+  }, [today, urlBoot?.date]);
   const pendingForSelected: PendingDay | null = pendingByDate.get(selectedDate) ?? null;
   // Deep links only; the picker cannot produce a date past today.
   const selectedIsFuture = isBeyondToday(selectedDate);
@@ -1222,7 +1238,7 @@ export function PowerGridExplorer({
         activeTab={activeTab}
         selectedDate={selectedDate}
         macroSubTab={macroSubTab}
-        latestDate={latestDate}
+        latestDate={today}
       />
       <div className="grid-explorer ge-root relative print:hidden">
       {/* Phone/tablet context bar: day + section, sticky for the whole page.
