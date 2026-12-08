@@ -1,17 +1,17 @@
 {
-  "as_of": "2026-12-05",
-  "rate_now_mmcfd": 1591.3,
+  "as_of": "2026-12-06",
+  "rate_now_mmcfd": 1591.4,
   "base": {
     "reserves": {
-      "y5": 771,
+      "y5": 772,
       "y10": 486,
       "y15": 353,
       "halves_in": 4.8
     },
     "decline": {
       "y5": 1074,
-      "y10": 783,
-      "y15": 615,
+      "y10": 784,
+      "y15": 616,
       "halves_in": 9.8
     }
   },
@@ -20,20 +20,36 @@
       "variant": "window = 24 months",
       "note": "shorter windows track a recent steepening; longer ones smooth it",
       "reserves": {
-        "y5": 785,
-        "y10": 505,
-        "y15": 371,
+        "y5": 786,
+        "y10": 506,
+        "y15": 372,
         "halves_in": 4.9
       },
       "decline": {
-        "y5": 1133,
-        "y10": 921,
-        "y15": 819,
-        "halves_in": 16.9
+        "y5": 1134,
+        "y10": 922,
+        "y15": 820,
+        "halves_in": 17.0
       }
     },
     {
       "variant": "window = 48 months",
+      "note": "shorter windows track a recent steepening; longer ones smooth it",
+      "reserves": {
+        "y5": 728,
+        "y10": 418,
+        "y15": 271,
+        "halves_in": 4.3
+      },
+      "decline": {
+        "y5": 1063,
+        "y10": 751,
+        "y15": 563,
+        "halves_in": 9.2
+      }
+    },
+    {
+      "variant": "window = 60 months",
       "note": "shorter windows track a recent steepening; longer ones smooth it",
       "reserves": {
         "y5": 727,
@@ -42,25 +58,9 @@
         "halves_in": 4.3
       },
       "decline": {
-        "y5": 1062,
-        "y10": 750,
-        "y15": 562,
-        "halves_in": 9.2
-      }
-    },
-    {
-      "variant": "window = 60 months",
-      "note": "shorter windows track a recent steepening; longer ones smooth it",
-      "reserves": {
-        "y5": 726,
-        "y10": 416,
-        "y15": 269,
-        "halves_in": 4.3
-      },
-      "decline": {
         "y5": 1091,
-        "y10": 786,
-        "y15": 597,
+        "y10": 787,
+        "y15": 598,
         "halves_in": 9.8
       }
     },
@@ -68,15 +68,15 @@
       "variant": "R\u00b2 gate = 0.3",
       "note": "a looser gate projects noisier declines; a tighter one holds more fields flat",
       "reserves": {
-        "y5": 739,
+        "y5": 740,
         "y10": 434,
         "y15": 287,
         "halves_in": 4.5
       },
       "decline": {
-        "y5": 1039,
-        "y10": 724,
-        "y15": 540,
+        "y5": 1040,
+        "y10": 725,
+        "y15": 541,
         "halves_in": 8.7
       }
     },
@@ -84,15 +84,15 @@
       "variant": "R\u00b2 gate = 0.7",
       "note": "a looser gate projects noisier declines; a tighter one holds more fields flat",
       "reserves": {
-        "y5": 771,
+        "y5": 772,
         "y10": 486,
         "y15": 353,
         "halves_in": 4.8
       },
       "decline": {
         "y5": 1074,
-        "y10": 783,
-        "y15": 615,
+        "y10": 784,
+        "y15": 616,
         "halves_in": 9.8
       }
     },
@@ -100,15 +100,15 @@
       "variant": "economic limit = 0.1 MMCFD",
       "note": "only touches the far tail",
       "reserves": {
-        "y5": 771,
-        "y10": 486,
-        "y15": 355,
+        "y5": 772,
+        "y10": 487,
+        "y15": 356,
         "halves_in": 4.8
       },
       "decline": {
         "y5": 1074,
-        "y10": 783,
-        "y15": 615,
+        "y10": 784,
+        "y15": 616,
         "halves_in": 9.8
       }
     },
@@ -116,15 +116,15 @@
       "variant": "economic limit = 5.0 MMCFD",
       "note": "only touches the far tail",
       "reserves": {
-        "y5": 752,
-        "y10": 467,
+        "y5": 753,
+        "y10": 468,
         "y15": 334,
         "halves_in": 4.6
       },
       "decline": {
-        "y5": 1057,
-        "y10": 764,
-        "y15": 594,
+        "y5": 1058,
+        "y10": 765,
+        "y15": 595,
         "halves_in": 9.4
       }
     },
@@ -133,14 +133,14 @@
       "note": "hyperbolic: same measured initial decline, decline rate itself decays",
       "reserves": {
         "y5": 830,
-        "y10": 476,
+        "y10": 477,
         "y15": 382,
         "halves_in": 5.5
       },
       "decline": {
         "y5": 1104,
-        "y10": 847,
-        "y15": 696,
+        "y10": 848,
+        "y15": 697,
         "halves_in": 11.5
       }
     },
@@ -148,45 +148,45 @@
       "variant": "Arps b = 0.5",
       "note": "hyperbolic: same measured initial decline, decline rate itself decays",
       "reserves": {
-        "y5": 863,
+        "y5": 864,
         "y10": 486,
-        "y15": 402,
-        "halves_in": 6.0
+        "y15": 403,
+        "halves_in": 6.1
       },
       "decline": {
-        "y5": 1121,
-        "y10": 882,
-        "y15": 742,
-        "halves_in": 12.8
+        "y5": 1122,
+        "y10": 883,
+        "y15": 743,
+        "halves_in": 12.9
       }
     },
     {
       "variant": "Arps b = 1.0",
       "note": "hyperbolic: same measured initial decline, decline rate itself decays",
       "reserves": {
-        "y5": 931,
-        "y10": 517,
+        "y5": 932,
+        "y10": 518,
         "y15": 445,
         "halves_in": 5.8
       },
       "decline": {
         "y5": 1158,
-        "y10": 954,
-        "y15": 834,
-        "halves_in": 17.2
+        "y10": 955,
+        "y15": 835,
+        "halves_in": 17.3
       }
     }
   ],
   "spread": {
     "y5": [
-      1039,
+      1040,
       1158
     ],
     "y10": [
-      724,
-      954
+      725,
+      955
     ],
-    "y5_pct": 11.1,
-    "y10_pct": 29.4
+    "y5_pct": 11.0,
+    "y10_pct": 29.3
   }
 }
