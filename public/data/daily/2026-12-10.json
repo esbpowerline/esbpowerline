@@ -1534,8 +1534,97 @@
       }
     ]
   },
+  "gasProductionData": [
+    {
+      "company": "BGFCL (Titas, Habiganj, Bakhrabad)",
+      "fields": 5,
+      "gas": 481.0,
+      "condensate": 448.8,
+      "share": 19.0
+    },
+    {
+      "company": "SGFL (Sylhet, Rashidpur, Kailashtila)",
+      "fields": 5,
+      "gas": 137.9,
+      "condensate": 610.1,
+      "share": 5.5
+    },
+    {
+      "company": "BAPEX (Shahbazpur, Srikail, Begumganj)",
+      "fields": 9,
+      "gas": 102.2,
+      "condensate": 32.3,
+      "share": 4.0
+    },
+    {
+      "company": "Chevron (Bibiyana, Jalalabad, Moulavibazar)",
+      "fields": 3,
+      "gas": 824.2,
+      "condensate": 4334.2,
+      "share": 32.6
+    },
+    {
+      "company": "Tullow (Bangora)",
+      "fields": 1,
+      "gas": 29.8,
+      "condensate": 85.0,
+      "share": 1.2
+    },
+    {
+      "company": "RPGCL (R-LNG Import / LNG Terminal)",
+      "fields": 0,
+      "gas": 953.6,
+      "condensate": 0.0,
+      "share": 37.7
+    }
+  ],
+  "gasDistributionData": [
+    {
+      "company": "TGTDCL (Dhaka & Mymensingh)",
+      "power": 194.7,
+      "fertilizer": 69.1,
+      "others": 1145.5,
+      "total": 1409.2
+    },
+    {
+      "company": "BGDCL (Cumilla & Sylhet)",
+      "power": 193.7,
+      "fertilizer": 0.0,
+      "others": 90.1,
+      "total": 283.8
+    },
+    {
+      "company": "KGDCL (Chattogram)",
+      "power": 38.2,
+      "fertilizer": 94.5,
+      "others": 166.4,
+      "total": 299.2
+    },
+    {
+      "company": "JGTDSL (Sylhet region)",
+      "power": 204.7,
+      "fertilizer": 39.6,
+      "others": 119.8,
+      "total": 364.0
+    },
+    {
+      "company": "PGCL (Rajshahi & Rangpur)",
+      "power": 67.3,
+      "fertilizer": 0.0,
+      "others": 32.5,
+      "total": 99.9
+    },
+    {
+      "company": "SGCL (Barishal & Khulna)",
+      "power": 67.9,
+      "fertilizer": 0.0,
+      "others": 6.3,
+      "total": 74.2
+    }
+  ],
   "sourceFiles": {
-    "pgcb": "Daily Report 11-12-2026.xlsx"
+    "pgcb": "Daily Report 11-12-2026.xlsx",
+    "petrobangla": "Daily-Gas-Intake-Offtake-Report (11.12.26).pdf"
   },
   "observationWindows": {
     "timezone": "+06:00",
@@ -1545,6 +1634,15 @@
       "end": "2026-12-11T00:00:00+06:00",
       "filedAs": "2026-12-11",
       "sourceFile": "Daily Report 11-12-2026.xlsx"
+    },
+    "petrobangla": {
+      "unit": "gas day",
+      "start": "2026-12-10T08:00:00+06:00",
+      "end": "2026-12-11T08:00:00+06:00",
+      "filedAs": "2026-12-11",
+      "publishedLabel": "10-11 Dec, 2026",
+      "period": "8.00 to 8.00",
+      "sourceFile": "Daily-Gas-Intake-Offtake-Report (11.12.26).pdf"
     }
   },
   "forecast": {
