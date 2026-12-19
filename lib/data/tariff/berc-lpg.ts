@@ -37,7 +37,7 @@ export interface LpgPriceNotice {
   /** The instant the notification says the price applies from (BST). */
   effectiveFrom: string;
   kind: LpgNoticeKind;
-  /** Why a notice fell between months, in the notice's own terms. */
+  /** Why a notice was not an ordinary monthly adjustment, in the notice's own terms. */
   reason?: string;
   /** USD per metric tonne. Null where the notice restates no CP (the VAT change). */
   saudiCpUsdPerTonne: { propane: number; butane: number; average: number } | null;
@@ -54,6 +54,35 @@ export interface LpgPriceNotice {
 
 /** Newest first. */
 export const LPG_PRICE_HISTORY: readonly LpgPriceNotice[] = [
+  {
+    // Read 2026-12-19 from the scan. Every cylinder size agrees with 177.92/kg
+    // (5.5 kg 979, 45 kg 8,006); the full order is BERC order 2026/40.
+    memoNo: '28.01.0000.012.17.002.26.3550',
+    issuedOn: '2026-12-03',
+    effectiveFrom: '2026-12-03T18:00+06:00',
+    kind: 'monthly',
+    saudiCpUsdPerTonne: { propane: 730, butane: 790, average: 769 },
+    perKgTk: 177.92,
+    cylinder12KgTk: 2135,
+    autogasPerLitreTk: 95.41,
+    evidenceId: 'berc-lpg-2026-12-03-3550',
+    sourceUrl: 'https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-berc/2026/11/dd688c58-c210-4c16-b841-a1b417297fbc.pdf',
+  },
+  {
+    // Read 2026-12-19 from the scan: the first of four notifications in one PDF.
+    // In force from 8 pm, not the usual 6 pm.
+    memoNo: '28.01.0000.012.17.002.26.3421',
+    issuedOn: '2026-11-02',
+    effectiveFrom: '2026-11-02T20:00+06:00',
+    kind: 'monthly',
+    reason: 'Re-fixed after a public hearing, under BERC Order 2026/38',
+    saudiCpUsdPerTonne: { propane: 720, butane: 780, average: 759 },
+    perKgTk: 171.68,
+    cylinder12KgTk: 2060,
+    autogasPerLitreTk: 91.95,
+    evidenceId: 'berc-lpg-2026-11-02-3421',
+    sourceUrl: 'https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-berc/2026/10/2b118132-6c4a-45c0-a4e2-86058bb78cb5.pdf',
+  },
   {
     // Read 2026-10-10 from the scan. Every cylinder size agrees with 153.06/kg
     // (5.5 kg 842, 45 kg 6,888); the full order is BERC order 2026/36.
@@ -234,29 +263,27 @@ export const LPG_PRICE_HISTORY: readonly LpgPriceNotice[] = [
  * figures, from which no other size is derived here.
  */
 export const CURRENT_CYLINDER_PRICES: readonly { kg: number; tk: number }[] = [
-  { kg: 5.5, tk: 842 },
-  { kg: 12, tk: 1837 },
-  { kg: 12.5, tk: 1913 },
-  { kg: 15, tk: 2296 },
-  { kg: 16, tk: 2449 },
-  { kg: 18, tk: 2755 },
-  { kg: 20, tk: 3061 },
-  { kg: 22, tk: 3367 },
-  { kg: 25, tk: 3827 },
-  { kg: 30, tk: 4592 },
-  { kg: 33, tk: 5051 },
-  { kg: 35, tk: 5357 },
-  { kg: 45, tk: 6888 },
+  { kg: 5.5, tk: 979 },
+  { kg: 12, tk: 2135 },
+  { kg: 15, tk: 2669 },
+  { kg: 20, tk: 3558 },
+  { kg: 22, tk: 3914 },
+  { kg: 25, tk: 4448 },
+  { kg: 30, tk: 5338 },
+  { kg: 33, tk: 5871 },
+  { kg: 35, tk: 6227 },
+  { kg: 45, tk: 8006 },
 ];
 
 /** Piped (reticulated) private LPG in the newest notification. */
-export const CURRENT_RETICULATED = { liquidPerKgTk: 149.31, gasPerCubicMetreTk: 331.9 } as const;
+export const CURRENT_RETICULATED = { liquidPerKgTk: 172.09, gasPerCubicMetreTk: 382.3 } as const;
 
 /**
- * Government LPG (LP Gas Ltd), 12.5 kg at the dealer/retailer point. Not set
- * monthly: BERC Order 2026/06 of 23 Feb 2026, restated unchanged in every
- * notification since; Tk 825 under Order 2025/07 before it.
+ * Government LPG (LP Gas PLC), 12.5 kg at the consumer level, as the newest
+ * notification sets it. Adjusted with the monthly notice since BERC Order
+ * 2026/38 of 2 Nov 2026, which put it Tk 200 below a private 12 kg cylinder
+ * (Tk 1,860 that month, memo ...26.3425); Tk 776.93 under Order 2026/06 before.
  */
-export const GOVERNMENT_CYLINDER = { kg: 12.5, tk: 776.93, order: 'BERC Order 2026/06', since: '2026-02-23' } as const;
+export const GOVERNMENT_CYLINDER = { kg: 12.5, tk: 1935, order: 'BERC Order 2026/38' } as const;
 
 export const CURRENT_LPG_NOTICE: LpgPriceNotice = LPG_PRICE_HISTORY[0];

@@ -3,6 +3,7 @@ import manifest from '@/evidence/lpg/manifest.json';
 import {
   CURRENT_CYLINDER_PRICES,
   CURRENT_LPG_NOTICE,
+  GOVERNMENT_CYLINDER,
   LPG_PRICE_HISTORY,
 } from '@/lib/data/tariff/berc-lpg';
 
@@ -33,6 +34,10 @@ describe('BERC LPG price history', () => {
       expect(Math.abs(tk - kg * CURRENT_LPG_NOTICE.perKgTk), `${kg} kg`).toBeLessThanOrEqual(1);
     }
     expect(CURRENT_CYLINDER_PRICES.find((c) => c.kg === 12)?.tk).toBe(CURRENT_LPG_NOTICE.cylinder12KgTk);
+  });
+
+  it('keeps the government cylinder Tk 200 below the private 12 kg one, as Order 2026/38 sets it', () => {
+    expect(CURRENT_LPG_NOTICE.cylinder12KgTk - GOVERNMENT_CYLINDER.tk).toBe(200);
   });
 
   it('runs newest first, one notice per effective instant', () => {

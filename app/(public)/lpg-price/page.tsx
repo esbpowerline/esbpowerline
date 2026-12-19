@@ -174,8 +174,8 @@ export default function LpgPricePage() {
             {tk2(CURRENT_RETICULATED.gasPerCubicMetreTk)} per cubic metre supplied as gas.
           </li>
           <li>
-            Government LPG (LP Gas Ltd) is priced separately and not monthly: {tk2(GOVERNMENT_CYLINDER.tk)} for{' '}
-            {GOVERNMENT_CYLINDER.kg} kg under {GOVERNMENT_CYLINDER.order}, restated unchanged in each notification.
+            Government LPG (LP Gas PLC): {tk(GOVERNMENT_CYLINDER.tk)} for {GOVERNMENT_CYLINDER.kg} kg, set in the same
+            notification. {GOVERNMENT_CYLINDER.order} keeps it Tk 200 below a private 12 kg cylinder.
           </li>
         </ul>
       </section>
