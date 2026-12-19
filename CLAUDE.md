@@ -747,7 +747,8 @@ Two properties matter more than the cadence:
 - **Cost.** Petrobangla is one fetch of its listing, which names every report it serves.
   PGCB costs *nothing at all* while the newest energy day is already held; only a missing
   day makes it reach out, and then in order of cost — held workbook store, pgcb.gov.bd's
-  own URL, then the ERP estimate ± 2. Not `probe_erp_for_energy`, which widens its slack
+  own URL, then the ERP ids just above the newest day held (its id is recorded, so the
+  estimate no longer drifts; fixed 2026-12-19, when it had drifted 11 ids). Not `probe_erp_for_energy`, which widens its slack
   with distance and pulls dozens of workbooks: right for a backfill, indefensible every
   quarter hour. Whatever it fetches while asking is filed, so the chain that follows reads
   it off disk. (`download.py`'s `PGCB_SOURCE_DIRS` honours `ESB_PGCB_ARCHIVE` for that
@@ -777,7 +778,8 @@ Two properties matter more than the cadence:
   that such a day was "already queued above". It was not — the PGCB pass only queues a day
   it can confirm PGCB has filed, so a day where **Petrobangla is early and PGCB is late**
   fell through both passes and emitted neither a finding nor a note. With `LOOKBACK_GAS` at
-  14 and `LOOKBACK_GRID` at 4, gas for any day PGCB was more than four days late on could
+  14 and `LOOKBACK_GRID` then at 4 (14 since 2026-12-19, when PGCB went five days without
+  filing), gas for any day PGCB was more than four days late on could
   never be queued at all, silently. The guard now skips only days the PGCB pass actually
   queued.
 

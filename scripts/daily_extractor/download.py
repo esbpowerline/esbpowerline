@@ -1,9 +1,11 @@
 """Download official PGCB (ERP/pgcb.gov.bd) and Petrobangla daily reports."""
 from __future__ import annotations
 
+import json
 import os
 import re
 import ssl
+import sys
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
@@ -12,7 +14,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from .config import ERP_BY_ENERGY, SCRATCH_DOWNLOADS, energy_to_report_date
+from .config import DAILY_REPORTS_ROOT, ERP_BY_ENERGY, SCRATCH_DOWNLOADS, SITE_FOLDERS, energy_to_report_date
 
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
@@ -110,15 +112,59 @@ def _write_atomic(dest: Path, data: bytes) -> None:
     tmp.replace(dest)
 
 
+def known_erp_ids() -> dict[str, int]:
+    """ERP_BY_ENERGY plus every id this machine has already collected.
+
+    The map in config.py stops at 2026-08-10. PGCB files its monthly reports in
+    the same sequence, so each one pushes every later daily id a step past
+    "August id + days elapsed": by 2026-12-13 the real id was 5231 and that sum
+    said 5220. Two records of confirmed ids keep the newest day held an exact
+    anchor, so the drift never accumulates: a workbook the chain fetched keeps
+    its id in its filename, under its energy day's folder, and one the watcher
+    found first (filed under PGCB's own name, with no id in it) is written to
+    erp-ids.json by `remember_erp_id`.
+    """
+    ids = dict(ERP_BY_ENERGY)
+    if DAILY_REPORTS_ROOT.is_dir():
+        for p in DAILY_REPORTS_ROOT.glob(f"Daily Report ????-??-??/{SITE_FOLDERS['pgcb']}/erp_*.xls*"):
+            m = re.fullmatch(r"erp_(\d+)", p.stem)
+            if m:
+                ids[p.parent.parent.name.removeprefix("Daily Report ")] = int(m.group(1))
+    ids.update(_remembered_erp_ids())
+    return ids
+
+
+def _remembered_erp_ids() -> dict[str, int]:
+    try:
+        held = json.loads((DAILY_REPORTS_ROOT / "erp-ids.json").read_text(encoding="utf-8"))
+        return {str(k): int(v) for k, v in held.items()}
+    except Exception:  # noqa: BLE001 — absent or torn: the filenames still anchor
+        return {}
+
+
+def remember_erp_id(energy: date, fid: int) -> None:
+    """Record the id whose workbook states this energy day."""
+    ids = _remembered_erp_ids()
+    if ids.get(energy.isoformat()) == fid:
+        return
+    ids[energy.isoformat()] = fid
+    try:
+        DAILY_REPORTS_ROOT.mkdir(parents=True, exist_ok=True)
+        _write_atomic(DAILY_REPORTS_ROOT / "erp-ids.json", json.dumps(dict(sorted(ids.items())), indent=1).encode())
+    except OSError as e:  # losing the note is not worth failing a collection
+        print(f"! could not record ERP id {fid} for {energy}: {e}", file=sys.stderr)
+
+
 def probe_erp_for_energy(energy: date, start_id: int | None = None) -> tuple[Path | None, int | None]:
     """Scan sequential ERP IDs near the last known map entry."""
     iso = energy.isoformat()
-    if iso in ERP_BY_ENERGY:
-        path = download_erp_by_id(ERP_BY_ENERGY[iso])
+    known = known_erp_ids()
+    if iso in known:
+        path = download_erp_by_id(known[iso])
         if path:
             _, found_energy = report_energy_dates(path)
             if found_energy == energy:
-                return path, ERP_BY_ENERGY[iso]
+                return path, known[iso]
 
     # Anchor on the NEAREST mapped day, not the newest, and scan outward from
     # the id that day implies. Anchoring on the newest and walking forward can
@@ -133,10 +179,10 @@ def probe_erp_for_energy(energy: date, start_id: int | None = None) -> tuple[Pat
     # ways finds it anyway rather than trusting the table.
     if start_id is not None:
         estimate, slack = start_id, 20
-    elif ERP_BY_ENERGY:
-        nearest = min(ERP_BY_ENERGY, key=lambda k: abs((energy - date.fromisoformat(k)).days))
+    elif known:
+        nearest = min(known, key=lambda k: abs((energy - date.fromisoformat(k)).days))
         gap = (energy - date.fromisoformat(nearest)).days
-        estimate = ERP_BY_ENERGY[nearest] + gap
+        estimate = known[nearest] + gap
         # PGCB skips ids (5048, 5082 are two), so the estimate drifts further
         # the longer the walk. Widen with distance instead of guessing once.
         slack = max(20, abs(gap) // 2 + 20)

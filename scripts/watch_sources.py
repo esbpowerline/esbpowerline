@@ -61,11 +61,12 @@ sys.path.insert(0, str(SCRIPTS))
 
 DHAKA = timezone(timedelta(hours=6))  # BST, UTC+06:00, no DST — observation-window.ts
 
-# How far back each source is chased. PGCB files energy day D on the morning of
-# D+1 and is rarely more than a day late, so four days is generous. Petrobangla
-# is routinely two days behind and has been more; fourteen covers a late filing
-# without turning a tick into a crawl of the whole archive.
-LOOKBACK_GRID = 4
+# How far back each source is chased. Fourteen days covers a late filing without
+# turning a tick into a crawl of the whole archive. PGCB had four until
+# 2026-12-19, as "rarely more than a day late" — then it posted nothing for
+# 14-18 Dec, and the 14th dropped out of this window and the polls' three-day one
+# while still unfiled, so nothing would have collected it when it came.
+LOOKBACK_GRID = 14
 LOOKBACK_GAS = 14
 
 # Firing the chain for a day the publisher demonstrably has, and still not
@@ -172,41 +173,60 @@ def pgcb_has(day: date) -> str | None:
     return _erp_has(day, report_date)
 
 
+# What each ERP id turned out to hold this tick: its energy day, or None for no
+# readable daily workbook. Several missing days look at the same few ids.
+_ERP_SEEN: dict[int, tuple[Path, date] | None] = {}
+
+
+def _erp_workbook(fid: int) -> tuple[Path, date] | None:
+    from daily_extractor.download import download_erp_by_id, report_energy_dates
+
+    if fid not in _ERP_SEEN:
+        found = None
+        path = download_erp_by_id(fid)
+        if path is not None:
+            try:
+                energy = report_energy_dates(path)[1]
+                found = (path, energy) if energy else None
+            except Exception:  # noqa: BLE001 — 5082 is published and unopenable; keep looking
+                found = None
+        _ERP_SEEN[fid] = found
+    return _ERP_SEEN[fid]
+
+
 def _erp_has(day: date, report_date: date, span: int = 2) -> str | None:
-    """A bounded look at the ERP mirror — the estimate and its neighbours only.
+    """A bounded look at the ERP mirror, anchored on the nearest day held.
 
-    The full walk belongs to a backfill. Here the day is either where the id
-    map says it should be or it is not yet posted, and searching further would
-    cost more than waiting fifteen minutes for the next tick.
+    PGCB numbers its files in the order it posts them. So a day after the newest
+    one held sits somewhere above that day's id: at anchor + 1 if PGCB skipped
+    the days between, at anchor + gap if it posted them all, and a step or two
+    further if a monthly report took a number. Those ids are all that is asked.
+    A day inside the archive is looked for at its estimate and its neighbours.
+    The full walk belongs to a backfill.
     """
-    from daily_extractor.config import ERP_BY_ENERGY
-    from daily_extractor.download import archive_workbook, download_erp_by_id, report_energy_dates
+    from daily_extractor.download import archive_workbook, known_erp_ids, remember_erp_id
 
-    if not ERP_BY_ENERGY:
+    known = known_erp_ids()
+    if not known:
         return None
-    iso = day.isoformat()
-    if iso in ERP_BY_ENERGY:
-        estimate = ERP_BY_ENERGY[iso]
-    else:
-        nearest = min(ERP_BY_ENERGY, key=lambda k: abs((day - date.fromisoformat(k)).days))
-        estimate = ERP_BY_ENERGY[nearest] + (day - date.fromisoformat(nearest)).days
+    nearest = min(known, key=lambda k: abs((day - date.fromisoformat(k)).days))
+    anchor, gap = known[nearest], (day - date.fromisoformat(nearest)).days
+    estimate = anchor + gap
 
     order = [estimate]
     for step in range(1, span + 1):
         order.extend((estimate + step, estimate - step))
+    if gap > 0 and nearest == max(known):
+        order = sorted({f for f in (*order, *range(anchor + 1, estimate)) if f > anchor}, key=lambda f: abs(f - estimate))
 
     for fid in order:
         if fid < 1:
             continue
-        path = download_erp_by_id(fid)
-        if path is None:
-            continue
-        try:
-            if report_energy_dates(path)[1] == day:
-                archive_workbook(path, report_date)
-                return f"posted on the ERP (id {fid})"
-        except Exception:  # noqa: BLE001 — 5082 is published and unopenable; keep looking
-            continue
+        found = _erp_workbook(fid)
+        if found and found[1] == day:
+            archive_workbook(found[0], report_date)
+            remember_erp_id(day, fid)
+            return f"posted on the ERP (id {fid})"
     return None
 
 
@@ -333,8 +353,8 @@ def main() -> int:
         # The archive's newest gas was the 4th and nothing on the Pi was going
         # to fetch the 6th, at any cadence, until PGCB caught up.
         #
-        # It is worse than one late day. LOOKBACK_GAS is 14 and LOOKBACK_GRID
-        # is 4, so gas for any day PGCB is more than four days late on could
+        # It is worse than one late day. LOOKBACK_GAS was 14 and LOOKBACK_GRID
+        # 4 then, so gas for any day PGCB is more than four days late on could
         # never be queued at all, and the log would never say so.
         consider(day, "petrobangla", f"window filed as {key}")
 
