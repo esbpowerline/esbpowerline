@@ -4,6 +4,8 @@ import { Zap, Gauge, TrendingDown, Factory, Flame, CircleDollarSign, Clock, Info
 import { GridKpiStrip, GridKpiCell } from '@/components/news/power-grid/GridExplorerUI';
 import type { PendingDay } from '@/lib/data/grid/pending-days';
 import { isoDateToLegacy } from '@/lib/data/grid/date-utils';
+import type { PendingGas } from '@/components/news/power-grid/pending-gas';
+import { formatNumber } from '@/lib/utils';
 
 /**
  * A day the calendar has reached and PGCB has not filed.
@@ -32,24 +34,37 @@ import { isoDateToLegacy } from '@/lib/data/grid/date-utils';
  * 2026-09-19, and precisely the claim doctrine rule 1 forbids: zero says the
  * measurement happened and came out zero. One dash strip, two callers.
  */
-export function AbsentFiguresStrip({ hint }: { hint: string }) {
+export function AbsentFiguresStrip({ hint, gas = null }: { hint: string; gas?: PendingGas | null }) {
   return (
     <GridKpiStrip layer="page" className="grid-explorer-kpi-strip--six" collapsibleAfter={3}>
-      {PENDING_TILES.map((t) => (
-        <GridKpiCell
-          key={t.label}
-          icon={t.icon}
-          iconClassName="opacity-40"
-          label={t.label}
-          value="—"
-          hint={hint}
-        />
-      ))}
+      {PENDING_TILES.map((t) => {
+        // Petrobangla files separately from PGCB, so its one tile can be filled.
+        const filed = t.label === 'Gas Supply' ? gas : null;
+        return (
+          <GridKpiCell
+            key={t.label}
+            icon={t.icon}
+            iconClassName={filed ? 'text-sky-500' : 'opacity-40'}
+            label={t.label}
+            value={filed ? `${formatNumber(filed.totalGas, 1)} MMCFD` : '—'}
+            hint={filed ? `Petrobangla · ${filed.label}` : hint}
+          />
+        );
+      })}
     </GridKpiStrip>
   );
 }
 
-export function PendingDayPanel({ pending }: { pending: PendingDay }) {
+export function PendingDayPanel({
+  pending,
+  gas = null,
+  onOpenGas,
+}: {
+  pending: PendingDay;
+  /** Petrobangla's report for this day, when it has filed and PGCB has not. */
+  gas?: PendingGas | null;
+  onOpenGas?: () => void;
+}) {
   const legacy = isoDateToLegacy(pending.date) ?? pending.date;
   const dueLegacy = isoDateToLegacy(pending.dueDate) ?? pending.dueDate;
   const heading =
@@ -59,7 +74,7 @@ export function PendingDayPanel({ pending }: { pending: PendingDay }) {
 
   return (
     <div className="grid-explorer-panel space-y-6">
-      <AbsentFiguresStrip hint={`awaiting ${pending.publisher}`} />
+      <AbsentFiguresStrip hint={`awaiting ${pending.publisher}`} gas={gas} />
 
       <div className="grid-explorer-chart-card card p-6 flex flex-col items-center justify-center text-center gap-3 min-h-[16rem]">
         <div className="p-4 rounded-full bg-muted/20 text-muted-foreground">
@@ -71,6 +86,15 @@ export function PendingDayPanel({ pending }: { pending: PendingDay }) {
         </div>
         <h4 className="text-base font-bold text-foreground">{heading}</h4>
         <p className="text-xs text-muted-foreground max-w-md leading-relaxed">{pending.note}</p>
+        {gas && onOpenGas && (
+          <button
+            type="button"
+            onClick={onOpenGas}
+            className="grid-explorer-control px-4 py-2 bg-primary/10 text-primary border-primary/20 hover:bg-primary/15"
+          >
+            Petrobangla has filed its gas report — open Gas &amp; LNG Supply
+          </button>
+        )}
         <div className="bg-muted/10 px-4 py-3 rounded-xl border border-border/20 text-xs text-foreground max-w-md w-full text-left">
           <div className="font-bold text-amber-500 uppercase tracking-wider text-[10px] mb-1.5">
             {pending.publisher} filing schedule

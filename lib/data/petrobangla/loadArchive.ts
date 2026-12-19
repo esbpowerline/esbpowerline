@@ -1,4 +1,5 @@
 import { isQuarantined } from './constants';
+import { repairDistribution } from './repair-distribution';
 import type {
   PetrobanglaDaily,
   PetrobanglaIndex,
@@ -77,7 +78,7 @@ export async function loadArchiveDay(
 
   const res = await fetchDataJson<PetrobanglaDaily>(`petrobangla/daily/${date}.json`);
   if (!res.ok) throw new Error(`Archive day not found: ${date}`);
-  const data = res.data;
+  const data = repairDistribution(res.data);
 
   if (data.meta.parse_status !== 'ok' && !allowPartial) {
     throw new QuarantinedDayError(date);

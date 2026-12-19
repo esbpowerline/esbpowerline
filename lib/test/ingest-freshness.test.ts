@@ -24,11 +24,14 @@ describe('assessFreshness', () => {
     expect(behind?.note).toMatch(/3 days behind/);
   });
 
-  it('says the gap is ours, not the publisher’s', () => {
-    // The distinction a reader needs: PGCB has published, we have not ingested.
+  it('names both causes of a gap and blames neither', () => {
+    // It used to say "a gap in our collection, not in PGCB's publishing", which
+    // was false on 2026-12-19: PGCB had filed nothing for five days.
     const f = assessFreshness('2026-08-20', at('2026-09-01'));
     expect(f?.level).toBe('stale');
-    expect(f?.note).toMatch(/gap in our collection, not in PGCB/);
+    expect(f?.note).toMatch(/PGCB has not filed/);
+    expect(f?.note).toMatch(/not been collected/);
+    expect(f?.note).not.toMatch(/not in PGCB/);
   });
 
   it('reads the calendar in Bangladesh time', () => {

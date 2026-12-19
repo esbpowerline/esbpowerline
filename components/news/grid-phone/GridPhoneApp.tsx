@@ -41,6 +41,8 @@ import { GasScreen } from './GasScreen';
 import { GridScreen } from './GridScreen';
 import { HistoryScreen } from './HistoryScreen';
 import { PhoneDataContext, type PhoneData } from './context';
+import { usePendingGas } from '@/components/news/power-grid/pending-gas';
+import type { GridDailyData } from '@/lib/data/grid/types';
 
 export type PhoneTab = 'today' | 'supply' | 'grid' | 'plants' | 'gas' | 'history';
 
@@ -140,6 +142,8 @@ export function GridPhoneApp({
   const current = date ?? today;
   const pendingDay = current ? pendingDayFor(current, heldDates[heldDates.length - 1] ?? null, nowFor(today)) : null;
   const future = current ? isBeyondToday(current) : false;
+  // Petrobangla files separately: its gas day can be in while PGCB's is not.
+  const pendingGas = usePendingGas(pendingDay?.status === 'awaiting' ? current : null);
   const notHeld = !!current && !heldDates.includes(current);
   const locked = current && !pendingDay && !future ? !access.loading && !access.canAccessDate(current) : false;
   const skipFetch = locked || !!pendingDay || future;
@@ -365,6 +369,21 @@ export function GridPhoneApp({
         {newest && <button className="gp-btn" onClick={() => setDate(newest)}>Go to the latest day</button>}
       </div>
     );
+  } else if (pendingDay && pendingGas && tab === 'gas') {
+    // The gas screen reads only the two gas tables from the day, so it gets a
+    // day holding those and nothing else; no PGCB figure is stood in for.
+    const gasOnly = { gasProductionData: pendingGas.production, gasDistributionData: pendingGas.distribution } as GridDailyData;
+    const ctx: PhoneData = {
+      date: current, latestDate: newest ?? current, day: gasOnly, prevDate: null, prev: null,
+      weekDates: [current], week: [gasOnly], curve: null, plants: null, plantsLoading: false,
+      gas: null, gasLoading: false, gasWeek: [], monthly: null, access, setDate,
+      provenance: describeDayProvenance(current, verificationLedger?.[current]),
+    };
+    body = (
+      <PhoneDataContext.Provider value={ctx}>
+        <PowerGridExplorerErrorBoundary><GasScreen /></PowerGridExplorerErrorBoundary>
+      </PhoneDataContext.Provider>
+    );
   } else if (pendingDay && !histFallback) {
     body = (
       <div className="gp-sec gp-lock">
@@ -372,7 +391,10 @@ export function GridPhoneApp({
         <h3>{pendingDay.status === 'in-progress' ? 'This energy day is still being measured' : 'Awaiting PGCB’s report for this day'}</h3>
         <p>{pendingDay.note}</p>
         <p style={{ fontSize: 13 }}>Energy day {current} runs midnight to midnight. PGCB files its report on the morning of {pendingDay.dueDate}. This archive collects it four times a day and publishes it the moment it appears.</p>
-        {newest && <button className="gp-btn" onClick={() => setDate(newest)}>Open the latest report</button>}
+        <div style={{ display: 'grid', gap: 10, justifyContent: 'center' }}>
+          {pendingGas && <button className="gp-btn" onClick={() => setTab('gas')}>Open Petrobangla’s gas report</button>}
+          {newest && <button className="gp-btn" onClick={() => setDate(newest)}>Open the latest report</button>}
+        </div>
       </div>
     );
   } else if (locked) {

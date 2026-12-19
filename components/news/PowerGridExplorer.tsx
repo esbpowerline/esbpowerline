@@ -53,6 +53,7 @@ import { pendingDays, isBeyondToday, type PendingDay } from '@/lib/data/grid/pen
 import { useDhakaToday, nowFor } from '@/lib/data/grid/use-dhaka-today';
 import { backlogBadge } from '@/lib/data/grid/backlog-badge';
 import { PendingDayPanel, FutureDatePanel, AbsentFiguresStrip } from '@/components/news/power-grid/PendingDayPanel';
+import { usePendingGas } from '@/components/news/power-grid/pending-gas';
 import { useUnitCostAuthentication } from '@/components/news/power-grid/useUnitCostAuthentication';
 import { totalCapacityRenewables } from '@/lib/data/companies/sreda';
 
@@ -293,6 +294,8 @@ export function PowerGridExplorer({
     if (was !== today && !urlBoot?.date) setSelectedDate((cur) => (cur === was ? today : cur));
   }, [today, urlBoot?.date]);
   const pendingForSelected: PendingDay | null = pendingByDate.get(selectedDate) ?? null;
+  // Petrobangla files separately: its gas day can be in while PGCB's is not.
+  const pendingGas = usePendingGas(pendingForSelected?.status === 'awaiting' ? selectedDate : null);
   // Deep links only; the picker cannot produce a date past today.
   const selectedIsFuture = isBeyondToday(selectedDate);
   // Everything the tab panels gate on. Both states replace them entirely.
@@ -1643,7 +1646,22 @@ export function PowerGridExplorer({
             before every other state and instead of the tab panels: there is
             nothing to draw, and the reader's question is why the newest day
             is not here. */}
-        {pendingForSelected && !dayIndependentTab && <PendingDayPanel pending={pendingForSelected} />}
+        {pendingForSelected && !dayIndependentTab && !(pendingGas && activeTab === 'gas') && (
+          <PendingDayPanel pending={pendingForSelected} gas={pendingGas} onOpenGas={() => handleTabClick('gas')} />
+        )}
+        {pendingForSelected && pendingGas && activeTab === 'gas' && (
+          <div className="grid-explorer-panel space-y-6">
+            <AbsentFiguresStrip hint="awaiting PGCB" gas={pendingGas} />
+            <GasTab
+              selectedDate={selectedDate}
+              systemStatsDate={pendingGas.label}
+              gasProductionData={pendingGas.production}
+              gasDistributionData={pendingGas.distribution}
+              totalGasSupply={pendingGas.totalGas}
+              totalCondensate={pendingGas.totalCondensate}
+            />
+          </div>
+        )}
         {selectedIsFuture && !dayIndependentTab && <FutureDatePanel isoDate={selectedDate} />}
 
         {!noDayToRender && isDataMissing && !activeData && (

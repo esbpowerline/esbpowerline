@@ -1,10 +1,12 @@
 /**
  * How far behind the archive is, and saying so.
  *
- * The pipeline is manual. `/api/cron/ingest` returns 503 on Vercel by design —
- * the Python chain exceeds serverless compute limits — so days are ingested by
- * hand on one machine, and the commit history shows them arriving in batches
- * (`ingest energy days 2026-08-24..28`) rather than daily.
+ * Days are collected by a scheduled runner outside Vercel, which checks the
+ * publishers through the day. The archive can still trail for two different
+ * reasons: PGCB has not filed, or it has and we have not collected it. Both have
+ * happened (PGCB posted nothing for 14–18 Dec 2026; our parser refused its files
+ * after 23 Nov 2026), and the newest held date alone cannot tell them apart, so
+ * the note names both and blames neither.
  *
  * Meanwhile the interface carries pulsing live indicators, an "as of" stamp and
  * a badge reading LATEST on whatever the newest stored day happens to be. Those
@@ -12,9 +14,8 @@
  * has no way to tell a portal that is up to date from one whose operator was
  * away for a week.
  *
- * This does not fix the cadence — a scheduled runner on an always-on host does
- * that, and `scripts/ingest-daemon.mjs` is here for it. What it fixes is the
- * claim: the interface can now state the lag instead of implying there is none.
+ * This does not fix the cadence. What it fixes is the claim: the interface can
+ * state the lag instead of implying there is none.
  */
 
 /** BST is UTC+06:00 with no DST, so a "today" is a fixed offset from UTC. */
@@ -77,7 +78,7 @@ export function assessFreshness(latestDay: string | null, now: Date = new Date()
     daysBehind,
     level,
     note:
-      `The newest report held here is ${daysBehind} ${plural} behind what PGCB should have published by now. ` +
-      'Reports are ingested manually, so the archive can trail the source; this is a gap in our collection, not in PGCB’s publishing.',
+      `The newest PGCB report held here is ${daysBehind} ${plural} behind PGCB’s usual schedule. ` +
+      'Either PGCB has not filed the later reports yet or they have not been collected yet; this archive checks through the day and adds them when they appear.',
   };
 }
