@@ -13,6 +13,7 @@ import {
 } from '@/lib/data/oil/oil-card';
 import { minusDays, type SeriesId, type Settlement } from '@/lib/data/oil/futures';
 import { FIRST_FUEL_CARD_DAY } from '@/lib/data/tariff/administered-prices';
+import type { StoredFuelNotice } from '@/lib/data/tariff/fuel-notices';
 
 /**
  * The fuel-price card's data, for the CMS. Same gate as the year-on-year
@@ -48,6 +49,36 @@ async function loadSettlements(): Promise<Settlement[]> {
   }));
 }
 
+/**
+ * EMRD memos the Pi has read. An unreadable table is an empty list: the card
+ * then says it is waiting for the month, which is the safe answer.
+ */
+async function loadFuelNotices(): Promise<StoredFuelNotice[]> {
+  try {
+    const rows = await prisma.fuelPriceNotice.findMany({ where: { state: { in: ['confirmed', 'held'] } } });
+    return rows.map((r) => ({
+      key: r.key,
+      state: r.state as StoredFuelNotice['state'],
+      month: r.month,
+      memoNo: r.memoNo,
+      issuedOn: r.issuedOn.toISOString().slice(0, 10),
+      effectiveFrom: r.effectiveFrom.toISOString().slice(0, 10),
+      prices:
+        r.diesel && r.octane && r.petrol && r.kerosene
+          ? {
+              'diesel-bpc': Number(r.diesel),
+              'octane-bpc': Number(r.octane),
+              'petrol-bpc': Number(r.petrol),
+              'kerosene-bpc': Number(r.kerosene),
+            }
+          : null,
+    }));
+  } catch (error) {
+    console.warn('[fuel-card] stored EMRD notices unreadable:', error instanceof Error ? error.message : error);
+    return [];
+  }
+}
+
 export type OilCalendar = { coverage: ArchiveCoverage; today: string; latest: string | null };
 
 /** The days a complete card can be made for, as the shared calendar reads them. */
@@ -65,7 +96,8 @@ export async function getOilCard(day?: string): Promise<OilCardModel> {
   const d = day && ISO.test(day) ? day : today;
   if (d > today) throw new Error('A card cannot be made for a day that has not begun.');
   if (d < FIRST_FUEL_CARD_DAY) throw new Error(`Cards start on ${FIRST_FUEL_CARD_DAY}, the first day an archived EMRD instrument fixes the pump prices.`);
-  return buildOilCardModel(await loadSettlements(), { day: d });
+  const [settlements, notices] = await Promise.all([loadSettlements(), loadFuelNotices()]);
+  return buildOilCardModel(settlements, { day: d, notices });
 }
 
 /** Front-month settlements for a range, as CSV. */

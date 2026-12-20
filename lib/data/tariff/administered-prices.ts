@@ -79,6 +79,17 @@ const EMRD_MEMO_2026_10_29: PriceInstrument = {
     'https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-emrd/2026/9/8505d5d8-cb35-4129-8bfb-a54aee407f53.pdf',
 };
 
+const EMRD_MEMO_2026_11_30: PriceInstrument = {
+  issuer: 'EMRD',
+  reference: 'EMRD memo on December 2026 fuel prices, 30 November 2026',
+  memoNo: '28.00.0000.000.026.35.0116.24.528',
+  issuedOn: '2026-11-30',
+  effectiveFrom: '2026-12-01',
+  evidenceId: 'emrd-memo-2026-11-30-528',
+  sourceUrl:
+    'https://objectstorage.ap-dcc-gazipur-1.oraclecloud15.com/n/axvjbnqprylg/b/V2Ministry/o/office-emrd/2026/10/c930b1ce-f137-4b25-88da-230d80daa767.pdf',
+};
+
 const BERC_GAS_2022_06_04: PriceInstrument = {
   issuer: 'BERC',
   reference: 'BERC notification on consumer gas tariffs, 4 June 2022',
@@ -96,7 +107,7 @@ const fuel = (id: string, name: string, value: number): AdministeredPrice => ({
   value,
   unit: 'Tk/L',
   instrument: EMRD_GAZETTE_2026_09_20,
-  confirmedBy: EMRD_MEMO_2026_10_29,
+  confirmedBy: EMRD_MEMO_2026_11_30,
 });
 
 /** Strip order. */
@@ -117,8 +128,8 @@ export const ADMINISTERED_PRICES: readonly AdministeredPrice[] = [
  * waiting, and never carries the previous month forward silently.
  *
  * `changed` is what the instrument says, not something worked out here: the
- * 20 Sep gazette re-fixed the prices mid-September; the October and November
- * memos hold them "unchanged".
+ * 20 Sep gazette re-fixed the prices mid-September; the October, November
+ * and December memos hold them "unchanged".
  */
 export type FuelId = 'diesel-bpc' | 'octane-bpc' | 'petrol-bpc' | 'kerosene-bpc';
 
@@ -147,6 +158,7 @@ export const EMRD_FUEL_MONTHS: readonly FuelMonthRate[] = [
   { month: '2026-09', instrument: EMRD_GAZETTE_2026_09_20, changed: true, prices: SEP_20_PRICES },
   { month: '2026-10', instrument: EMRD_MEMO_2026_09_30, changed: false, prices: SEP_20_PRICES },
   { month: '2026-11', instrument: EMRD_MEMO_2026_10_29, changed: false, prices: SEP_20_PRICES },
+  { month: '2026-12', instrument: EMRD_MEMO_2026_11_30, changed: false, prices: SEP_20_PRICES },
 ];
 
 /**
