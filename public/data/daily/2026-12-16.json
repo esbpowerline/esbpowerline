@@ -1,0 +1,1341 @@
+{
+  "systemStats": {
+    "date": "16 Dec 2026",
+    "dayPeakGen": 9350.15,
+    "eveningPeakGen": 10207.38,
+    "dayPeakDemand": 9350.15,
+    "eveningPeakDemand": 10207.38,
+    "minGen": 7599.04,
+    "maxGen": 10207.38,
+    "totalEnergyGen": 218.08494932,
+    "totalEnergyUnserved": 0.0,
+    "totalEnergyDemand": 218.085,
+    "maxTemp": 23.2,
+    "totalGasSuppliedPower": 660.78,
+    "avgProductionCost": 5.9124,
+    "avgProductionCostStated": true,
+    "totalDailyCost": 1289405275,
+    "peakTimes": {
+      "zoneTable": "19:00",
+      "dayPeakGen": "12:00",
+      "dayPeakDemand": "12:00",
+      "eveningPeakGen": "19:00",
+      "eveningPeakDemand": "19:00",
+      "minGen": "05:00",
+      "maxGen": "19:00"
+    }
+  },
+  "generationData": [
+    {
+      "name": "Gas",
+      "gen": 96.36,
+      "cost": 337803993,
+      "unitCost": 3.5056,
+      "color": "#0ea5e9"
+    },
+    {
+      "name": "Coal",
+      "gen": 80.27,
+      "cost": 653141897,
+      "unitCost": 8.1367,
+      "color": "#64748b"
+    },
+    {
+      "name": "HFO",
+      "gen": 0.919,
+      "cost": 21548553,
+      "unitCost": 23.4488,
+      "color": "#f97316"
+    },
+    {
+      "name": "Hydro",
+      "gen": 1.11,
+      "cost": 111186,
+      "unitCost": 0.1,
+      "color": "#06b6d4"
+    },
+    {
+      "name": "Solar",
+      "gen": 3.85,
+      "cost": 61698490,
+      "unitCost": 16.0143,
+      "color": "#eab308"
+    },
+    {
+      "name": "Imports",
+      "gen": 35.03,
+      "cost": 206934419,
+      "unitCost": 5.9078,
+      "color": "#a855f7"
+    },
+    {
+      "name": "HSD",
+      "gen": 0.0,
+      "cost": 0,
+      "unitCost": null,
+      "color": "#ef4444"
+    },
+    {
+      "name": "Wind",
+      "gen": 0.5419,
+      "cost": 8166734,
+      "unitCost": 15.07,
+      "color": "#22c55e"
+    },
+    {
+      "name": "Nuclear",
+      "gen": 0.0,
+      "cost": 0,
+      "unitCost": null,
+      "color": "#7c3aed"
+    }
+  ],
+  "zoneGenerationData": [
+    {
+      "zone": "Dhaka",
+      "fuels": {
+        "Gas": 25.897786,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.184132,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 26.081918
+    },
+    {
+      "zone": "Chattogram",
+      "fuels": {
+        "Gas": 4.79428,
+        "Coal": 27.187272,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 1.11186,
+        "Solar": 0.125372,
+        "Imports": 0.0,
+        "Wind": 0.54192,
+        "Nuclear": 0.0
+      },
+      "total": 33.760704
+    },
+    {
+      "zone": "Cumilla",
+      "fuels": {
+        "Gas": 25.414908,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.4255,
+        "Imports": 1.8192,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 27.659608
+    },
+    {
+      "zone": "Mymensingh",
+      "fuels": {
+        "Gas": 0.23424,
+        "Coal": 0.0,
+        "HFO": 0.91896,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.388717,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 1.541917
+    },
+    {
+      "zone": "Sylhet",
+      "fuels": {
+        "Gas": 27.398273,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.057044,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 27.455317
+    },
+    {
+      "zone": "Khulna",
+      "fuels": {
+        "Gas": 0.075272,
+        "Coal": 19.316361,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.47952,
+        "Imports": 21.522996,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 41.394149
+    },
+    {
+      "zone": "Barishal",
+      "fuels": {
+        "Gas": 8.173401,
+        "Coal": 33.767273,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.003154,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 41.943828
+    },
+    {
+      "zone": "Rajshahi",
+      "fuels": {
+        "Gas": 4.373145,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 1.258782,
+        "Imports": 11.685094,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 17.317021
+    },
+    {
+      "zone": "Rangpur",
+      "fuels": {
+        "Gas": 0.0,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.930487,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 0.930487
+    }
+  ],
+  "borderImportsData": [
+    {
+      "source": "HVDC Bheramara (India)",
+      "energy": 21.52,
+      "peakFlow": 899.0,
+      "type": "C/B Interconnector (West)"
+    },
+    {
+      "source": "Adani Godda (India)",
+      "energy": 11.69,
+      "peakFlow": 732.38,
+      "type": "C/B Interconnector (North)"
+    },
+    {
+      "source": "Tripura Cumilla (India)",
+      "energy": 1.82,
+      "peakFlow": 86.0,
+      "type": "C/B Interconnector (East)"
+    }
+  ],
+  "regionalDemandData": [
+    {
+      "zone": "Dhaka",
+      "loadShed": 0.0,
+      "demand": 3250.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Chattogram",
+      "loadShed": 0.0,
+      "demand": 1006.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Cumilla",
+      "loadShed": 0.0,
+      "demand": 954.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Mymensingh",
+      "loadShed": 0.0,
+      "demand": 845.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Sylhet",
+      "loadShed": 0.0,
+      "demand": 398.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Khulna",
+      "loadShed": 0.0,
+      "demand": 1197.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Barishal",
+      "loadShed": 0.0,
+      "demand": 322.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Rajshahi",
+      "loadShed": 0.0,
+      "demand": 1011.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Rangpur",
+      "loadShed": 0.0,
+      "demand": 714.0,
+      "pct": 0.0
+    }
+  ],
+  "regionalDemandSource": "p1-published",
+  "dailyOutages": [
+    {
+      "time": "11:09 - 11:26",
+      "plant": "Cox'sbazar-Dohazari 132 kV Ckt-2 Tripped from Dohazari 132/33kV end showing SIEMENS relays.",
+      "load": "HT Outage",
+      "reason": "Cox'sbazar-Dohazari 132 kV Ckt-2 Tripped from Dohazari 132/33kV end showing SIEMENS relays.",
+      "full_desc": "Cox'sbazar-Dohazari 132 kV Ckt-2 Tripped from Dohazari 132/33kV end showing SIEMENS relays."
+    },
+    {
+      "time": "13:50",
+      "plant": "Matarbari 2*600 MW (CPGCBL), FGMO",
+      "load": "HT Outage",
+      "reason": "Matarbari 2*600 MW (CPGCBL), FGMO is OFF with remarks:-",
+      "full_desc": "Matarbari 2*600 MW (CPGCBL), FGMO is OFF with remarks:-"
+    },
+    {
+      "time": "14:20",
+      "plant": "GPH 230/33kV S/S Transformer-01(D05) HT",
+      "load": "HT Outage",
+      "reason": "GPH 230/33kV S/S Transformer-01(D05) HT is restored.",
+      "full_desc": "GPH 230/33kV S/S Transformer-01(D05) HT is restored."
+    },
+    {
+      "time": "14:48",
+      "plant": "Manikganj 132/33kV S/S 132/33 kV Transformer GT-2(35/50 MVA) LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to OLTC Section Problem",
+      "full_desc": "Manikganj 132/33kV S/S 132/33 kV Transformer GT-2(35/50 MVA) LT Scheduled S/D Due to OLTC Section Problem"
+    },
+    {
+      "time": "14:50",
+      "plant": "Manikganj 132/33kV S/S 132/33 kV Transformer GT-2(35/50 MVA) HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to OLTC Section Problem",
+      "full_desc": "Manikganj 132/33kV S/S 132/33 kV Transformer GT-2(35/50 MVA) HT Scheduled S/D Due to OLTC Section Problem"
+    },
+    {
+      "time": "16:44 - 02:04",
+      "plant": "Bheramara HVDC-Baharampur 400kV Ckt-4 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Taken from Baharampur end",
+      "full_desc": "Bheramara HVDC-Baharampur 400kV Ckt-4 Scheduled S/D from BIPTC end Due to Taken from Baharampur end"
+    },
+    {
+      "time": "17:28",
+      "plant": "Bogura-Sirajganj 230 kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Bogura-Sirajganj 230 kV Ckt-2 is restored.",
+      "full_desc": "Bogura-Sirajganj 230 kV Ckt-2 is restored."
+    },
+    {
+      "time": "00:44",
+      "plant": "Bogura 400/230kV S/S Bogura - Kaliakoir 400 kV Ckt-1 Forced",
+      "load": "HT Outage",
+      "reason": "Due to To reduce system voltage",
+      "full_desc": "Bogura 400/230kV S/S Bogura - Kaliakoir 400 kV Ckt-1 Forced S/D Due to To reduce system voltage"
+    },
+    {
+      "time": "00:44",
+      "plant": "Bogura 400/230kV S/S Bogura - Kaliakoir 400 kV Ckt-2 Forced",
+      "load": "HT Outage",
+      "reason": "Due to To reduce system voltage",
+      "full_desc": "Bogura 400/230kV S/S Bogura - Kaliakoir 400 kV Ckt-2 Forced S/D Due to To reduce system voltage"
+    },
+    {
+      "time": "01:22",
+      "plant": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-1",
+      "load": "HT Outage",
+      "reason": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-1",
+      "full_desc": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-1"
+    },
+    {
+      "time": "01:30",
+      "plant": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-2",
+      "load": "HT Outage",
+      "reason": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-2",
+      "full_desc": "Siddhirgonj 2*120 MW GTPP Shutdown with remarks:- GT-2"
+    },
+    {
+      "time": "02:05",
+      "plant": "BIPTC S/S 10CF11 Tripped showing 21R relays",
+      "load": "HT Outage",
+      "reason": "Due to Impedence 21R tripped",
+      "full_desc": "BIPTC S/S 10CF11 Tripped showing 21R relays Due to Impedence 21R tripped"
+    },
+    {
+      "time": "03:15",
+      "plant": "TK chemical S/S 50/75 MVA T-1(405T) HT Tripped showing Buchholz trip relays",
+      "load": "1.0MW",
+      "reason": "Due to buchholz trip,Main protection opd,transport  abnormal..",
+      "full_desc": "TK chemical S/S 50/75 MVA T-1(405T) HT Tripped showing Buchholz trip relays Due to buchholz trip,Main protection opd,transport  abnormal.."
+    },
+    {
+      "time": "04:31 - 07:16",
+      "plant": "Barapukuria(N)-Bogura(west) 230kV Ckt-1 Forced",
+      "load": "HT Outage",
+      "reason": "Due to Over Voltage Problem. CB Open by the direction of SDE, NLDC.",
+      "full_desc": "Barapukuria(N)-Bogura(west) 230kV Ckt-1 Forced S/D from Barapukuria(N) 230kV end Due to Over Voltage Problem. CB Open by the direction of SDE, NLDC."
+    },
+    {
+      "time": "04:32 - 07:17",
+      "plant": "Barapukuria(N) -Bogura West (Old P/S-Bogura W) 230kV Ckt-2 Forced",
+      "load": "HT Outage",
+      "reason": "Due to Over Voltage Problem. CB Open by the direction of SDE, NLDC.",
+      "full_desc": "Barapukuria(N) -Bogura West (Old P/S-Bogura W) 230kV Ckt-2 Forced S/D from Barapukuria(N) 230kV end Due to Over Voltage Problem. CB Open by the direction of SDE, NLDC."
+    },
+    {
+      "time": "04:49 - 07:33",
+      "plant": "Bagerhat-Bhandaria 132 kV Ckt-1 Tripped from Bagerhat 132/33kV end showing Distance Relay <br> (SIEMENS, SIPROTEC, 7SA87) relays",
+      "load": "HT Outage",
+      "reason": "Due to Over Voltage",
+      "full_desc": "Bagerhat-Bhandaria 132 kV Ckt-1 Tripped from Bagerhat 132/33kV end showing Distance Relay <br> (SIEMENS, SIPROTEC, 7SA87) relays Due to Over Voltage"
+    },
+    {
+      "time": "05:35",
+      "plant": "BIPTC S/S 10CF15 Tripped showing 87.1 Differential relays",
+      "load": "HT Outage",
+      "reason": "Due to tripped by C1 unbalance 60/61 CPR04",
+      "full_desc": "BIPTC S/S 10CF15 Tripped showing 87.1 Differential relays Due to tripped by C1 unbalance 60/61 CPR04"
+    },
+    {
+      "time": "07:18",
+      "plant": "GPH 230/33kV S/S Transformer -2 (D07) HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to oil filtering and maintenance",
+      "full_desc": "GPH 230/33kV S/S Transformer -2 (D07) HT Scheduled S/D Due to oil filtering and maintenance"
+    },
+    {
+      "time": "07:25",
+      "plant": "Ishurdi 230/132kV S/S 230 kV Bus 2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Bay upgradation work under G2G project.",
+      "full_desc": "Ishurdi 230/132kV S/S 230 kV Bus 2 Scheduled S/D Due to Bay upgradation work under G2G project."
+    },
+    {
+      "time": "07:41",
+      "plant": "Chandraghona-Madunaghat 132 kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance and from Madunaghat 132/33kV end Due to Annual Maintenance",
+      "full_desc": "Chandraghona-Madunaghat 132 kV Ckt-2 Scheduled S/D from Chandraghona 132/33kV end Due to Annual Maintenance and from Madunaghat 132/33kV end Due to Annual Maintenance"
+    },
+    {
+      "time": "07:44",
+      "plant": "Patuakhali-Payra  132kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance work-2026",
+      "full_desc": "Patuakhali-Payra  132kV Ckt-1 Scheduled S/D from Patuakhali 132/33kV end Due to Annual Maintenance work-2026"
+    },
+    {
+      "time": "07:51",
+      "plant": "Patuakhali-Payra  132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annul maintenance",
+      "full_desc": "Patuakhali-Payra  132kV Ckt-2 Scheduled S/D from Payra 400/132/33kV end Due to Annul maintenance"
+    },
+    {
+      "time": "07:55",
+      "plant": "Patuakhali-Payra  132kV Ckt-1 Scheduled",
+      "load": "91.0MW",
+      "reason": "Due to Annul maintenance",
+      "full_desc": "Patuakhali-Payra  132kV Ckt-1 Scheduled S/D from Payra 400/132/33kV end Due to Annul maintenance"
+    }
+  ],
+  "hourlyLoadData": [
+    {
+      "time": "00:00",
+      "generation": 9678.58,
+      "loadShed": 0.0,
+      "demand": 9678.58
+    },
+    {
+      "time": "01:00",
+      "generation": 8844.4,
+      "loadShed": 0.0,
+      "demand": 8844.4
+    },
+    {
+      "time": "02:00",
+      "generation": 8407.4,
+      "loadShed": 0.0,
+      "demand": 8407.4
+    },
+    {
+      "time": "03:00",
+      "generation": 7982.56,
+      "loadShed": 0.0,
+      "demand": 7982.56
+    },
+    {
+      "time": "04:00",
+      "generation": 7717.06,
+      "loadShed": 0.0,
+      "demand": 7717.06
+    },
+    {
+      "time": "05:00",
+      "generation": 7599.04,
+      "loadShed": 0.0,
+      "demand": 7599.04
+    },
+    {
+      "time": "06:00",
+      "generation": 7892.47,
+      "loadShed": 0.0,
+      "demand": 7892.47
+    },
+    {
+      "time": "07:00",
+      "generation": 8146.32,
+      "loadShed": 0.0,
+      "demand": 8146.32
+    },
+    {
+      "time": "08:00",
+      "generation": 8915.31,
+      "loadShed": 0.0,
+      "demand": 8915.31
+    },
+    {
+      "time": "09:00",
+      "generation": 8970.13,
+      "loadShed": 0.0,
+      "demand": 8970.13
+    },
+    {
+      "time": "10:00",
+      "generation": 8606.71,
+      "loadShed": 0.0,
+      "demand": 8606.71
+    },
+    {
+      "time": "11:00",
+      "generation": 8714.43,
+      "loadShed": 0.0,
+      "demand": 8714.43
+    },
+    {
+      "time": "12:00",
+      "generation": 9350.15,
+      "loadShed": 0.0,
+      "demand": 9350.15
+    },
+    {
+      "time": "13:00",
+      "generation": 10027.06,
+      "loadShed": 0.0,
+      "demand": 10027.06
+    },
+    {
+      "time": "14:00",
+      "generation": 10122.51,
+      "loadShed": 0.0,
+      "demand": 10122.51
+    },
+    {
+      "time": "15:00",
+      "generation": 8874.19,
+      "loadShed": 0.0,
+      "demand": 8874.19
+    },
+    {
+      "time": "16:00",
+      "generation": 8267.82,
+      "loadShed": 0.0,
+      "demand": 8267.82
+    },
+    {
+      "time": "17:00",
+      "generation": 8635.39,
+      "loadShed": 0.0,
+      "demand": 8635.39
+    },
+    {
+      "time": "18:00",
+      "generation": 10096.69,
+      "loadShed": 0.0,
+      "demand": 10096.69
+    },
+    {
+      "time": "18:30",
+      "generation": 10199.57,
+      "loadShed": 0.0,
+      "demand": 10199.57
+    },
+    {
+      "time": "19:00",
+      "generation": 10207.38,
+      "loadShed": 0.0,
+      "demand": 10207.38
+    },
+    {
+      "time": "19:30",
+      "generation": 10043.81,
+      "loadShed": 0.0,
+      "demand": 10043.81
+    },
+    {
+      "time": "20:00",
+      "generation": 10000.7,
+      "loadShed": 0.0,
+      "demand": 10000.7
+    },
+    {
+      "time": "21:00",
+      "generation": 9957.19,
+      "loadShed": 0.0,
+      "demand": 9957.19
+    },
+    {
+      "time": "22:00",
+      "generation": 9499.32,
+      "loadShed": 0.0,
+      "demand": 9499.32
+    },
+    {
+      "time": "23:00",
+      "generation": 8888.65,
+      "loadShed": 0.0,
+      "demand": 8888.65
+    }
+  ],
+  "ewicData": {
+    "corridors": [
+      "Ishurdi-Ghorashal",
+      "Sirajganj-Sreepur",
+      "Gopalganj-Aminbazar"
+    ],
+    "rows": [
+      {
+        "time": "00:00",
+        "mw": [
+          75.0,
+          182.0,
+          1292.0
+        ],
+        "mvar": [
+          -13.0,
+          50.0,
+          164.0
+        ]
+      },
+      {
+        "time": "01:00",
+        "mw": [
+          70.0,
+          170.0,
+          1122.0
+        ],
+        "mvar": [
+          -20.0,
+          46.0,
+          172.0
+        ]
+      },
+      {
+        "time": "02:00",
+        "mw": [
+          74.0,
+          164.0,
+          1136.0
+        ],
+        "mvar": [
+          -20.0,
+          44.0,
+          142.0
+        ]
+      },
+      {
+        "time": "03:00",
+        "mw": [
+          86.0,
+          194.0,
+          1176.0
+        ],
+        "mvar": [
+          -20.0,
+          42.0,
+          130.0
+        ]
+      },
+      {
+        "time": "04:00",
+        "mw": [
+          92.0,
+          218.0,
+          1198.0
+        ],
+        "mvar": [
+          -21.0,
+          42.0,
+          100.0
+        ]
+      },
+      {
+        "time": "05:00",
+        "mw": [
+          95.0,
+          222.0,
+          1256.0
+        ],
+        "mvar": [
+          -21.0,
+          38.0,
+          102.0
+        ]
+      },
+      {
+        "time": "06:00",
+        "mw": [
+          85.0,
+          194.0,
+          1226.0
+        ],
+        "mvar": [
+          -23.0,
+          32.0,
+          88.0
+        ]
+      },
+      {
+        "time": "07:00",
+        "mw": [
+          53.0,
+          116.0,
+          1074.0
+        ],
+        "mvar": [
+          -30.0,
+          26.0,
+          88.0
+        ]
+      },
+      {
+        "time": "08:00",
+        "mw": [
+          19.0,
+          26.0,
+          982.0
+        ],
+        "mvar": [
+          -41.0,
+          6.0,
+          32.0
+        ]
+      },
+      {
+        "time": "09:00",
+        "mw": [
+          43.0,
+          88.0,
+          1052.0
+        ],
+        "mvar": [
+          -38.0,
+          8.0,
+          68.0
+        ]
+      },
+      {
+        "time": "10:00",
+        "mw": [
+          76.0,
+          156.0,
+          1154.0
+        ],
+        "mvar": [
+          -35.0,
+          10.0,
+          86.0
+        ]
+      },
+      {
+        "time": "11:00",
+        "mw": [
+          90.0,
+          190.0,
+          1240.0
+        ],
+        "mvar": [
+          -33.0,
+          12.0,
+          100.0
+        ]
+      },
+      {
+        "time": "12:00",
+        "mw": [
+          86.0,
+          192.0,
+          1330.0
+        ],
+        "mvar": [
+          -33.0,
+          20.0,
+          138.0
+        ]
+      },
+      {
+        "time": "13:00",
+        "mw": [
+          77.0,
+          192.0,
+          1556.0
+        ],
+        "mvar": [
+          -27.0,
+          32.0,
+          156.0
+        ]
+      },
+      {
+        "time": "14:00",
+        "mw": [
+          88.0,
+          222.0,
+          1444.0
+        ],
+        "mvar": [
+          -22.0,
+          40.0,
+          150.0
+        ]
+      },
+      {
+        "time": "15:00",
+        "mw": [
+          83.0,
+          186.0,
+          1222.0
+        ],
+        "mvar": [
+          -19.0,
+          34.0,
+          126.0
+        ]
+      },
+      {
+        "time": "16:00",
+        "mw": [
+          70.0,
+          156.0,
+          1166.0
+        ],
+        "mvar": [
+          -22.0,
+          30.0,
+          106.0
+        ]
+      },
+      {
+        "time": "17:00",
+        "mw": [
+          54.0,
+          130.0,
+          1258.0
+        ],
+        "mvar": [
+          -26.0,
+          18.0,
+          82.0
+        ]
+      },
+      {
+        "time": "18:00",
+        "mw": [
+          17.0,
+          24.0,
+          1346.0
+        ],
+        "mvar": [
+          -38.0,
+          -2.0,
+          18.0
+        ]
+      },
+      {
+        "time": "18:30",
+        "mw": [
+          27.0,
+          58.0,
+          1268.0
+        ],
+        "mvar": [
+          -37.0,
+          6.0,
+          48.0
+        ]
+      },
+      {
+        "time": "19:00",
+        "mw": [
+          33.0,
+          72.0,
+          1200.0
+        ],
+        "mvar": [
+          -30.0,
+          16.0,
+          64.0
+        ]
+      },
+      {
+        "time": "19:30",
+        "mw": [
+          35.0,
+          74.0,
+          1192.0
+        ],
+        "mvar": [
+          -29.0,
+          16.0,
+          62.0
+        ]
+      },
+      {
+        "time": "20:00",
+        "mw": [
+          35.0,
+          76.0,
+          1170.0
+        ],
+        "mvar": [
+          -28.0,
+          22.0,
+          50.0
+        ]
+      },
+      {
+        "time": "21:00",
+        "mw": [
+          39.0,
+          74.0,
+          1076.0
+        ],
+        "mvar": [
+          -26.0,
+          22.0,
+          64.0
+        ]
+      },
+      {
+        "time": "22:00",
+        "mw": [
+          45.0,
+          84.0,
+          998.0
+        ],
+        "mvar": [
+          -24.0,
+          22.0,
+          74.0
+        ]
+      },
+      {
+        "time": "23:00",
+        "mw": [
+          49.0,
+          86.0,
+          988.0
+        ],
+        "mvar": [
+          -25.0,
+          32.0,
+          62.0
+        ]
+      }
+    ],
+    "circuits": [
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-1",
+        "direction": "Export",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-2",
+        "direction": "Export",
+        "energyKwh": 1518836.36
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-1",
+        "direction": "Export",
+        "energyKwh": 846000.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-2",
+        "direction": "Export",
+        "energyKwh": 846000.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-1",
+        "direction": "Export",
+        "energyKwh": 14330000.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-2",
+        "direction": "Export",
+        "energyKwh": 14370000.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      }
+    ],
+    "totals": {
+      "export": 31910836.36,
+      "import": 0.0
+    },
+    "checks": [
+      {
+        "scope": "Sirajganj-Sreepur",
+        "message": "Sirajganj-Sreepur: the MW curve integrates to 3,371,000 kWh but its circuits are metered at 1,692,000 kWh (1.99x). Both are reproduced as published."
+      }
+    ]
+  },
+  "gasProductionData": [
+    {
+      "company": "BGFCL (Titas, Habiganj, Bakhrabad)",
+      "fields": 5,
+      "gas": 479.6,
+      "condensate": 472.7,
+      "share": 19.5
+    },
+    {
+      "company": "SGFL (Sylhet, Rashidpur, Kailashtila)",
+      "fields": 5,
+      "gas": 138.2,
+      "condensate": 601.2,
+      "share": 5.6
+    },
+    {
+      "company": "BAPEX (Shahbazpur, Srikail, Begumganj)",
+      "fields": 9,
+      "gas": 100.9,
+      "condensate": 33.4,
+      "share": 4.1
+    },
+    {
+      "company": "Chevron (Bibiyana, Jalalabad, Moulavibazar)",
+      "fields": 3,
+      "gas": 813.2,
+      "condensate": 4348.8,
+      "share": 33.0
+    },
+    {
+      "company": "Tullow (Bangora)",
+      "fields": 1,
+      "gas": 29.7,
+      "condensate": 92.0,
+      "share": 1.2
+    },
+    {
+      "company": "RPGCL (R-LNG Import / LNG Terminal)",
+      "fields": 0,
+      "gas": 901.1,
+      "condensate": 0.0,
+      "share": 36.6
+    }
+  ],
+  "gasDistributionData": [
+    {
+      "company": "TGTDCL (Dhaka & Mymensingh)",
+      "power": 189.1,
+      "fertilizer": 71.5,
+      "others": 989.4,
+      "total": 1250.0
+    },
+    {
+      "company": "BGDCL (Cumilla & Sylhet)",
+      "power": 174.4,
+      "fertilizer": 0.0,
+      "others": 83.1,
+      "total": 257.6
+    },
+    {
+      "company": "KGDCL (Chattogram)",
+      "power": 28.7,
+      "fertilizer": 95.0,
+      "others": 122.2,
+      "total": 245.9
+    },
+    {
+      "company": "JGTDSL (Sylhet region)",
+      "power": 186.7,
+      "fertilizer": 39.2,
+      "others": 92.7,
+      "total": 318.5
+    },
+    {
+      "company": "PGCL (Rajshahi & Rangpur)",
+      "power": 30.0,
+      "fertilizer": 0.0,
+      "others": 30.6,
+      "total": 60.7
+    },
+    {
+      "company": "SGCL (Barishal & Khulna)",
+      "power": 70.9,
+      "fertilizer": 0.0,
+      "others": 4.5,
+      "total": 75.4
+    }
+  ],
+  "sourceFiles": {
+    "pgcb": "Daily Report 17-12-2026.xlsx",
+    "petrobangla": "Daily-Gas-Intake-Offtake-Report (17.12.26).pdf"
+  },
+  "observationWindows": {
+    "timezone": "+06:00",
+    "pgcb": {
+      "unit": "energy day",
+      "start": "2026-12-16T00:00:00+06:00",
+      "end": "2026-12-17T00:00:00+06:00",
+      "filedAs": "2026-12-17",
+      "sourceFile": "Daily Report 17-12-2026.xlsx"
+    },
+    "petrobangla": {
+      "unit": "gas day",
+      "start": "2026-12-16T08:00:00+06:00",
+      "end": "2026-12-17T08:00:00+06:00",
+      "filedAs": "2026-12-17",
+      "publishedLabel": "16-17 Dec, 2026",
+      "period": "8.00 to 8.00",
+      "sourceFile": "Daily-Gas-Intake-Offtake-Report (17.12.26).pdf"
+    }
+  },
+  "forecast": {
+    "maxDemandEveningMw": 10600.0,
+    "maxDemandDayMw": 10000.0,
+    "maxGenEveningMw": 10600.0,
+    "totalEnergyGenMkwh": 258.11929,
+    "maxTempC": 22.0,
+    "totalLoadShedMw": 0.0,
+    "hourly": [
+      {
+        "time": "00:00",
+        "generationMw": 9700.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9700.0
+      },
+      {
+        "time": "01:00",
+        "generationMw": 8900.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8900.0
+      },
+      {
+        "time": "02:00",
+        "generationMw": 8500.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8500.0
+      },
+      {
+        "time": "03:00",
+        "generationMw": 8000.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8000.0
+      },
+      {
+        "time": "04:00",
+        "generationMw": 7800.0,
+        "loadShedMw": 0.0,
+        "demandMw": 7800.0
+      },
+      {
+        "time": "05:00",
+        "generationMw": 7600.0,
+        "loadShedMw": 0.0,
+        "demandMw": 7600.0
+      },
+      {
+        "time": "06:00",
+        "generationMw": 7900.0,
+        "loadShedMw": 0.0,
+        "demandMw": 7900.0
+      },
+      {
+        "time": "07:00",
+        "generationMw": 8200.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8200.0
+      },
+      {
+        "time": "08:00",
+        "generationMw": 9000.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9000.0
+      },
+      {
+        "time": "09:00",
+        "generationMw": 9100.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9100.0
+      },
+      {
+        "time": "10:00",
+        "generationMw": 9400.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9400.0
+      },
+      {
+        "time": "11:00",
+        "generationMw": 9700.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9700.0
+      },
+      {
+        "time": "12:00",
+        "generationMw": 10000.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10000.0
+      },
+      {
+        "time": "13:00",
+        "generationMw": 10300.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10300.0
+      },
+      {
+        "time": "14:00",
+        "generationMw": 10100.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10100.0
+      },
+      {
+        "time": "15:00",
+        "generationMw": 10000.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10000.0
+      },
+      {
+        "time": "16:00",
+        "generationMw": 9800.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9800.0
+      },
+      {
+        "time": "17:00",
+        "generationMw": 9500.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9500.0
+      },
+      {
+        "time": "18:00",
+        "generationMw": 10500.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10500.0
+      },
+      {
+        "time": "18:30",
+        "generationMw": 10600.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10600.0
+      },
+      {
+        "time": "19:00",
+        "generationMw": 10500.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10500.0
+      },
+      {
+        "time": "19:30",
+        "generationMw": 10300.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10300.0
+      },
+      {
+        "time": "20:00",
+        "generationMw": 10100.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10100.0
+      },
+      {
+        "time": "21:00",
+        "generationMw": 10000.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10000.0
+      },
+      {
+        "time": "22:00",
+        "generationMw": 9800.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9800.0
+      },
+      {
+        "time": "23:00",
+        "generationMw": 9600.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9600.0
+      }
+    ],
+    "issuedAt": "2026-12-16T09:24:00+06:00",
+    "areaLoadShedMw": {
+      "Dhaka": 0.0,
+      "Chattogram": 0.0,
+      "Cumilla": 0.0,
+      "Mymensingh": 0.0,
+      "Sylhet": 0.0,
+      "Khulna": 0.0,
+      "Barishal": 0.0,
+      "Rajshahi": 0.0,
+      "Rangpur": 0.0
+    },
+    "issuedOn": "2026-12-15",
+    "issuedIn": "Daily Report 16-12-2026",
+    "targetDay": "2026-12-16",
+    "layout": "scenario",
+    "issuedFrom": "source-copy"
+  }
+}

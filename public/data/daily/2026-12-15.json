@@ -1,0 +1,1719 @@
+{
+  "systemStats": {
+    "date": "15 Dec 2026",
+    "dayPeakGen": 10848.72,
+    "eveningPeakGen": 11909.02,
+    "dayPeakDemand": 10848.72,
+    "eveningPeakDemand": 11909.02,
+    "minGen": 7872.72,
+    "maxGen": 11909.02,
+    "totalEnergyGen": 270.58769479,
+    "totalEnergyUnserved": 0.098,
+    "totalEnergyDemand": 270.686,
+    "maxTemp": 24.6,
+    "totalGasSuppliedPower": 699.33,
+    "avgProductionCost": 6.0672,
+    "avgProductionCostStated": true,
+    "totalDailyCost": 1641717300,
+    "peakTimes": {
+      "zoneTable": "18:30",
+      "dayPeakGen": "12:00",
+      "dayPeakDemand": "12:00",
+      "eveningPeakGen": "18:30",
+      "eveningPeakDemand": "18:30",
+      "minGen": "05:00",
+      "maxGen": "18:30"
+    }
+  },
+  "generationData": [
+    {
+      "name": "Gas",
+      "gen": 125.0,
+      "cost": 439568611,
+      "unitCost": 3.5165,
+      "color": "#0ea5e9"
+    },
+    {
+      "name": "Coal",
+      "gen": 98.23,
+      "cost": 796384368,
+      "unitCost": 8.1072,
+      "color": "#64748b"
+    },
+    {
+      "name": "HFO",
+      "gen": 4.96,
+      "cost": 111555382,
+      "unitCost": 22.4943,
+      "color": "#f97316"
+    },
+    {
+      "name": "Hydro",
+      "gen": 1.14,
+      "cost": 113556,
+      "unitCost": 0.1,
+      "color": "#06b6d4"
+    },
+    {
+      "name": "Solar",
+      "gen": 3.86,
+      "cost": 61962171,
+      "unitCost": 16.0545,
+      "color": "#eab308"
+    },
+    {
+      "name": "Imports",
+      "gen": 37.08,
+      "cost": 227293931,
+      "unitCost": 6.1299,
+      "color": "#a855f7"
+    },
+    {
+      "name": "HSD",
+      "gen": 0.0,
+      "cost": 0,
+      "unitCost": null,
+      "color": "#ef4444"
+    },
+    {
+      "name": "Wind",
+      "gen": 0.3211,
+      "cost": 4839278,
+      "unitCost": 15.07,
+      "color": "#22c55e"
+    },
+    {
+      "name": "Nuclear",
+      "gen": 0.0,
+      "cost": 0,
+      "unitCost": null,
+      "color": "#7c3aed"
+    }
+  ],
+  "zoneGenerationData": [
+    {
+      "zone": "Dhaka",
+      "fuels": {
+        "Gas": 26.823425,
+        "Coal": 0.0,
+        "HFO": 1.790944,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.180398,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 28.794767
+    },
+    {
+      "zone": "Chattogram",
+      "fuels": {
+        "Gas": 5.555749,
+        "Coal": 34.210907,
+        "HFO": 0.25728,
+        "HSD": 0.0,
+        "Hydro": 1.13556,
+        "Solar": 0.111139,
+        "Imports": 0.0,
+        "Wind": 0.32112,
+        "Nuclear": 0.0
+      },
+      "total": 41.591755
+    },
+    {
+      "zone": "Cumilla",
+      "fuels": {
+        "Gas": 26.504808,
+        "Coal": 0.0,
+        "HFO": 0.746154,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.380755,
+        "Imports": 1.9584,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 29.590117
+    },
+    {
+      "zone": "Mymensingh",
+      "fuels": {
+        "Gas": 0.0,
+        "Coal": 0.0,
+        "HFO": 1.52472,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.419091,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 1.943811
+    },
+    {
+      "zone": "Sylhet",
+      "fuels": {
+        "Gas": 54.100004,
+        "Coal": 0.0,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.041958,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 54.141962
+    },
+    {
+      "zone": "Khulna",
+      "fuels": {
+        "Gas": 0.322,
+        "Coal": 21.949087,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.45936,
+        "Imports": 20.888,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 43.618447
+    },
+    {
+      "zone": "Barishal",
+      "fuels": {
+        "Gas": 8.305196,
+        "Coal": 42.071273,
+        "HFO": 0.0,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.00285,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 50.379319
+    },
+    {
+      "zone": "Rajshahi",
+      "fuels": {
+        "Gas": 3.390118,
+        "Coal": 0.0,
+        "HFO": 0.35568,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 1.32891,
+        "Imports": 14.23329,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 19.307998
+    },
+    {
+      "zone": "Rangpur",
+      "fuels": {
+        "Gas": 0.0,
+        "Coal": 0.0,
+        "HFO": 0.284492,
+        "HSD": 0.0,
+        "Hydro": 0.0,
+        "Solar": 0.935026,
+        "Imports": 0.0,
+        "Wind": 0.0,
+        "Nuclear": 0.0
+      },
+      "total": 1.219518
+    }
+  ],
+  "borderImportsData": [
+    {
+      "source": "HVDC Bheramara (India)",
+      "energy": 20.89,
+      "peakFlow": 862.0,
+      "type": "C/B Interconnector (West)"
+    },
+    {
+      "source": "Adani Godda (India)",
+      "energy": 14.23,
+      "peakFlow": 718.18,
+      "type": "C/B Interconnector (North)"
+    },
+    {
+      "source": "Tripura Cumilla (India)",
+      "energy": 1.96,
+      "peakFlow": 104.0,
+      "type": "C/B Interconnector (East)"
+    }
+  ],
+  "regionalDemandData": [
+    {
+      "zone": "Dhaka",
+      "loadShed": 0.0,
+      "demand": 4494.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Chattogram",
+      "loadShed": 0.0,
+      "demand": 1232.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Cumilla",
+      "loadShed": 0.0,
+      "demand": 971.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Mymensingh",
+      "loadShed": 0.0,
+      "demand": 917.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Sylhet",
+      "loadShed": 0.0,
+      "demand": 412.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Khulna",
+      "loadShed": 0.0,
+      "demand": 1290.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Barishal",
+      "loadShed": 0.0,
+      "demand": 313.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Rajshahi",
+      "loadShed": 0.0,
+      "demand": 1076.0,
+      "pct": 0.0
+    },
+    {
+      "zone": "Rangpur",
+      "loadShed": 0.0,
+      "demand": 776.0,
+      "pct": 0.0
+    }
+  ],
+  "regionalDemandSource": "p1-published",
+  "dailyOutages": [
+    {
+      "time": "08:09 - 16:08",
+      "plant": "Chuadanga-Jhenaidah(230) 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance. and from Jhenaidah 230/132kV end Due to A/M",
+      "full_desc": "Chuadanga-Jhenaidah(230) 132 kV Ckt-1 Scheduled S/D from Chuadanga 132/33kV end Due to Annual Maintenance. and from Jhenaidah 230/132kV end Due to A/M"
+    },
+    {
+      "time": "08:15 - 17:26",
+      "plant": "Chandraghona-Madunaghat 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual maintenance.",
+      "full_desc": "Chandraghona-Madunaghat 132 kV Ckt-1 Scheduled S/D from Chandraghona 132/33kV end Due to Annual maintenance."
+    },
+    {
+      "time": "08:17 - 16:16",
+      "plant": "Kurigram 132/33kV S/S Transformer T-2 (Tr-413T) LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Kurigram 132/33kV S/S Transformer T-2 (Tr-413T) LT Scheduled S/D Due to Annual Maintenance"
+    },
+    {
+      "time": "08:17 - 17:58",
+      "plant": "Amtali-Payra 400kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Yearly Maintenance",
+      "full_desc": "Amtali-Payra 400kV Ckt-1 Scheduled S/D from Amtali 400/132kV end Due to Yearly Maintenance"
+    },
+    {
+      "time": "08:18 - 16:16",
+      "plant": "Kurigram 132/33kV S/S Transformer T-2 (Tr-413T) HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Kurigram 132/33kV S/S Transformer T-2 (Tr-413T) HT Scheduled S/D Due to Annual Maintenance"
+    },
+    {
+      "time": "08:18 - 17:18",
+      "plant": "Amnura-Rajshahi 132kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Amnura-Rajshahi 132kV Ckt-1 Scheduled S/D from Amnura 132/33kV end Due to Annual Maintenance"
+    },
+    {
+      "time": "08:23 - 16:26",
+      "plant": "Cumilla(N) 230/132/33kV S/S 230KV ATR-02 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to AM",
+      "full_desc": "Cumilla(N) 230/132/33kV S/S 230KV ATR-02 HT Scheduled S/D Due to AM"
+    },
+    {
+      "time": "08:23 - 16:30",
+      "plant": "Cumilla(N) 230/132/33kV S/S 230KV ATR-02 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to AM",
+      "full_desc": "Cumilla(N) 230/132/33kV S/S 230KV ATR-02 LT Scheduled S/D Due to AM"
+    },
+    {
+      "time": "08:34",
+      "plant": "Kabirpur 132/33kV S/S XFR, T-2 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance Work.",
+      "full_desc": "Kabirpur 132/33kV S/S XFR, T-2 LT Scheduled S/D Due to Annual Maintenance Work."
+    },
+    {
+      "time": "08:34",
+      "plant": "Kabirpur 132/33kV S/S XFR, T-2 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance Work.",
+      "full_desc": "Kabirpur 132/33kV S/S XFR, T-2 HT Scheduled S/D Due to Annual Maintenance Work."
+    },
+    {
+      "time": "08:34 - 17:05",
+      "plant": "Bhaluka 132/33kV S/S BR Powergen Ckt- 02 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Bhaluka 132/33kV S/S BR Powergen Ckt- 02 Scheduled S/D Due to Annual Maintenance"
+    },
+    {
+      "time": "08:36 - 16:37",
+      "plant": "Brahmanbaria-Narsinghdi 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Brahmanbaria-Narsinghdi 132 kV Ckt-1 Scheduled S/D from Brahmanbaria 132/33kV end. and from Narshingdi 132/33kV end Due to Annual Maintenance"
+    },
+    {
+      "time": "08:36 - 16:37",
+      "plant": "Brahmanbaria-Narsinghdi 132 kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Brahmanbaria-Narsinghdi 132 kV Ckt-2 Scheduled S/D from Brahmanbaria 132/33kV end.",
+      "full_desc": "Brahmanbaria-Narsinghdi 132 kV Ckt-2 Scheduled S/D from Brahmanbaria 132/33kV end."
+    },
+    {
+      "time": "08:37 - 17:36",
+      "plant": "Ghorasal- Ishwardi  230 kV Ckt-2 Project Work",
+      "load": "HT Outage",
+      "reason": "Ghorasal- Ishwardi  230 kV Ckt-2 Project Work S/D from Ishurdi 230/132kV end.",
+      "full_desc": "Ghorasal- Ishwardi  230 kV Ckt-2 Project Work S/D from Ishurdi 230/132kV end."
+    },
+    {
+      "time": "08:42 - 16:12",
+      "plant": "Jhenaidah-Magura 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual maintenance and from Jhenaidah 132/33kV end Due to Annual maintenance",
+      "full_desc": "Jhenaidah-Magura 132 kV Ckt-1 Scheduled S/D from Magura 132/33kV end Due to Annual maintenance and from Jhenaidah 132/33kV end Due to Annual maintenance"
+    },
+    {
+      "time": "08:46 - 16:27",
+      "plant": "Shikalbaha 230/132kV S/S Madunaghat-02 Scheduled",
+      "load": "HT Outage",
+      "reason": "Shikalbaha 230/132kV S/S Madunaghat-02 Scheduled S/D",
+      "full_desc": "Shikalbaha 230/132kV S/S Madunaghat-02 Scheduled S/D"
+    },
+    {
+      "time": "08:47 - 15:37",
+      "plant": "Faridpur-Gopalganj(N) 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Faridpur-Gopalganj(N) 132 kV Ckt-1 Scheduled S/D from Faridpur 132/33kV end. and from Gopalganj 400/230/132kVend.",
+      "full_desc": "Faridpur-Gopalganj(N) 132 kV Ckt-1 Scheduled S/D from Faridpur 132/33kV end. and from Gopalganj 400/230/132kVend."
+    },
+    {
+      "time": "08:47 - 15:37",
+      "plant": "Faridpur-Gopalganj(N) 132 kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Faridpur-Gopalganj(N) 132 kV Ckt-2 Scheduled S/D from Faridpur 132/33kV end. and from Gopalganj 400/230/132kVend.",
+      "full_desc": "Faridpur-Gopalganj(N) 132 kV Ckt-2 Scheduled S/D from Faridpur 132/33kV end. and from Gopalganj 400/230/132kVend."
+    },
+    {
+      "time": "08:47 - 16:23",
+      "plant": "Madunaghat 400/230kV S/S Madunaghat-Shikalbaha 230kV Ckt.-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance SD taken by Shikalbaha End",
+      "full_desc": "Madunaghat 400/230kV S/S Madunaghat-Shikalbaha 230kV Ckt.-2 Scheduled S/D Due to Annual Maintenance SD taken by Shikalbaha End"
+    },
+    {
+      "time": "08:54 - 16:56",
+      "plant": "Kallyanpur-Lalbag  132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Kallyanpur-Lalbag  132kV Ckt-2 Scheduled S/D from Kallyanpur 132/33kV end Due to Annual Maintenance"
+    },
+    {
+      "time": "08:56 - 18:17",
+      "plant": "Chattak-Sylhet 132 kV Ckt-2 Scheduled",
+      "load": "5.0MW",
+      "reason": "Due to Annual Maintenance Work. and from Sylhet 132/33kV end Due to Shutdown taken by Chhatak S/S.",
+      "full_desc": "Chattak-Sylhet 132 kV Ckt-2 Scheduled S/D from Chhatak 132/33kV end Due to Annual Maintenance Work. and from Sylhet 132/33kV end Due to Shutdown taken by Chhatak S/S."
+    },
+    {
+      "time": "08:58 - 16:41",
+      "plant": "Naogaon 230/132/33kV S/S T-4 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Naogaon 230/132/33kV S/S T-4 LT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "08:58 - 16:41",
+      "plant": "Naogaon 230/132/33kV S/S T-4 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Naogaon 230/132/33kV S/S T-4 HT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "08:58 - 16:50",
+      "plant": "Joydebpur-Kodda B  132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Joydebpur-Kodda B  132 kV Ckt-1 Scheduled S/D from Joydebpur 132/33kV end.",
+      "full_desc": "Joydebpur-Kodda B  132 kV Ckt-1 Scheduled S/D from Joydebpur 132/33kV end."
+    },
+    {
+      "time": "09:04 - 17:51",
+      "plant": "Bogura-Natore 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Yearly Maintenance. and from Bogura 132/33kV end Due to Annual Maintenance with dead line inspection",
+      "full_desc": "Bogura-Natore 132 kV Ckt-1 Scheduled S/D from Natore 132/33kV end Due to Yearly Maintenance. and from Bogura 132/33kV end Due to Annual Maintenance with dead line inspection"
+    },
+    {
+      "time": "09:09 - 19:13",
+      "plant": "Bhulta 400/230/132kV S/S 400kV Bus-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to None",
+      "full_desc": "Bhulta 400/230/132kV S/S 400kV Bus-1 Scheduled S/D Due to None"
+    },
+    {
+      "time": "09:12 - 15:24",
+      "plant": "Halishahar 132/33kV S/S Halishahar-Khulshi-Ckt.-3 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Due to annual maintaince",
+      "full_desc": "Halishahar 132/33kV S/S Halishahar-Khulshi-Ckt.-3 Scheduled S/D Due to Due to annual maintaince"
+    },
+    {
+      "time": "09:15 - 15:55",
+      "plant": "Muradnagar 132/33kV S/S 132KV Transformar-02 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance.",
+      "full_desc": "Muradnagar 132/33kV S/S 132KV Transformar-02 LT Scheduled S/D Due to Annual Maintenance."
+    },
+    {
+      "time": "09:15 - 15:31",
+      "plant": "Tongi 230/132/33kV S/S T-03 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Tongi 230/132/33kV S/S T-03 LT Scheduled S/D",
+      "full_desc": "Tongi 230/132/33kV S/S T-03 LT Scheduled S/D"
+    },
+    {
+      "time": "09:15 - 15:30",
+      "plant": "Tongi 230/132/33kV S/S T-03 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Tongi 230/132/33kV S/S T-03 HT Scheduled S/D",
+      "full_desc": "Tongi 230/132/33kV S/S T-03 HT Scheduled S/D"
+    },
+    {
+      "time": "09:16 - 15:53",
+      "plant": "Muradnagar 132/33kV S/S 132KV Transformar-02 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance.",
+      "full_desc": "Muradnagar 132/33kV S/S 132KV Transformar-02 HT Scheduled S/D Due to Annual Maintenance."
+    },
+    {
+      "time": "09:16 - 16:42",
+      "plant": "Jamalpur United (20MW)- Sherpur  132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Jamalpur United (20MW)- Sherpur  132kV Ckt-2 Scheduled S/D from Sherpur 132/33kV end.",
+      "full_desc": "Jamalpur United (20MW)- Sherpur  132kV Ckt-2 Scheduled S/D from Sherpur 132/33kV end."
+    },
+    {
+      "time": "09:18 - 18:07",
+      "plant": "Bibiyana-Fenchuganj 230 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Deadline checking",
+      "full_desc": "Bibiyana-Fenchuganj 230 kV Ckt-1 Scheduled S/D from Fenchuganj 230/132/33kV end Due to Deadline checking"
+    },
+    {
+      "time": "09:20 - 16:20",
+      "plant": "Ghatail 132/33kV S/S T-2 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Ghatail 132/33kV S/S T-2 LT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "09:21 - 16:18",
+      "plant": "Ghatail 132/33kV S/S T-2 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Ghatail 132/33kV S/S T-2 HT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "09:31",
+      "plant": "Shariatpur 132/33kV S/S T1-406T HT",
+      "load": "HT Outage",
+      "reason": "Shariatpur 132/33kV S/S T1-406T HT is restored.",
+      "full_desc": "Shariatpur 132/33kV S/S T1-406T HT is restored."
+    },
+    {
+      "time": "09:32",
+      "plant": "Shariatpur 132/33kV S/S T1-406T LT",
+      "load": "HT Outage",
+      "reason": "Shariatpur 132/33kV S/S T1-406T LT is restored.",
+      "full_desc": "Shariatpur 132/33kV S/S T1-406T LT is restored."
+    },
+    {
+      "time": "09:38",
+      "plant": "Pabna 132/33kV S/S T-2 HT",
+      "load": "HT Outage",
+      "reason": "Pabna 132/33kV S/S T-2 HT is restored.",
+      "full_desc": "Pabna 132/33kV S/S T-2 HT is restored."
+    },
+    {
+      "time": "09:40",
+      "plant": "Pabna 132/33kV S/S T-2 LT",
+      "load": "HT Outage",
+      "reason": "Pabna 132/33kV S/S T-2 LT is restored.",
+      "full_desc": "Pabna 132/33kV S/S T-2 LT is restored."
+    },
+    {
+      "time": "09:49",
+      "plant": "Savar 132/33kV S/S 132kV Manikganj PS-Savar Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual deadline checking.",
+      "full_desc": "Savar 132/33kV S/S 132kV Manikganj PS-Savar Ckt-2 Scheduled S/D Due to Annual deadline checking."
+    },
+    {
+      "time": "09:57 - 23:01",
+      "plant": "Bakulia-Khulshi 132 kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Control Panel Annunciator Change Work.",
+      "full_desc": "Bakulia-Khulshi 132 kV Ckt-1 Scheduled S/D from Bakulia 132/33kV end Due to Control Panel Annunciator Change Work."
+    },
+    {
+      "time": "10:03 - 16:20",
+      "plant": "Bogura 230/132kV S/S T-01 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Bogura 230/132kV S/S T-01 HT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "10:03 - 14:21",
+      "plant": "Aminbazar 400/230/132kV S/S 230/132kv Tr-01 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance work",
+      "full_desc": "Aminbazar 400/230/132kV S/S 230/132kv Tr-01 LT Scheduled S/D Due to Annual Maintenance work"
+    },
+    {
+      "time": "10:03 - 16:20",
+      "plant": "Bogura 230/132kV S/S T-01 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to annual maintenance",
+      "full_desc": "Bogura 230/132kV S/S T-01 LT Scheduled S/D Due to annual maintenance"
+    },
+    {
+      "time": "10:03 - 14:19",
+      "plant": "Aminbazar 400/230/132kV S/S 230/132kv Tr-01 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance work",
+      "full_desc": "Aminbazar 400/230/132kV S/S 230/132kv Tr-01 HT Scheduled S/D Due to Annual Maintenance work"
+    },
+    {
+      "time": "10:06 - 16:40",
+      "plant": "Mithapukur-Rangpur Confidence( 100MW ) 132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to For Annual deadline checking and maintenance.",
+      "full_desc": "Mithapukur-Rangpur Confidence( 100MW ) 132kV Ckt-2 Scheduled S/D from Mithapukur 132/33kV end Due to For Annual deadline checking and maintenance."
+    },
+    {
+      "time": "10:06 - 15:45",
+      "plant": "Sreepur 230/132/33kV S/S 132/33 kV T-1 LT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "Sreepur 230/132/33kV S/S 132/33 kV T-1 LT Scheduled S/D Due to Annual Maintenance"
+    },
+    {
+      "time": "10:06 - 15:44",
+      "plant": "Sreepur 230/132/33kV S/S 132/33 kV T-1 HT Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Shift duty was received in previous condition.",
+      "full_desc": "Sreepur 230/132/33kV S/S 132/33 kV T-1 HT Scheduled S/D Due to Shift duty was received in previous condition."
+    },
+    {
+      "time": "10:29 - 14:42",
+      "plant": "BIPTC S/S 20DF44 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance",
+      "full_desc": "BIPTC S/S 20DF44 Scheduled S/D Due to Annual Maintenance"
+    },
+    {
+      "time": "10:32 - 17:01",
+      "plant": "Maijdee 132/33kV S/S Chowmuhoni-Maijdee ckt -01 Project Work",
+      "load": "HT Outage",
+      "reason": "Maijdee 132/33kV S/S Chowmuhoni-Maijdee ckt -01 Project Work S/D",
+      "full_desc": "Maijdee 132/33kV S/S Chowmuhoni-Maijdee ckt -01 Project Work S/D"
+    },
+    {
+      "time": "10:32 - 17:00",
+      "plant": "Chowmuhani 230/132/33kV S/S Maijdee-01 Project Work",
+      "load": "HT Outage",
+      "reason": "Due to SAS Test Work.",
+      "full_desc": "Chowmuhani 230/132/33kV S/S Maijdee-01 Project Work S/D Due to SAS Test Work."
+    },
+    {
+      "time": "10:36 - 17:00",
+      "plant": "Jamalpur United (20MW)-Jamalpur  132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual maintenance",
+      "full_desc": "Jamalpur United (20MW)-Jamalpur  132kV Ckt-2 Scheduled S/D from Jamalpur 132/33kV end Due to Annual maintenance"
+    },
+    {
+      "time": "10:39",
+      "plant": "Chowmuhani 230/132/33kV S/S Aux-02 HT",
+      "load": "HT Outage",
+      "reason": "Chowmuhani 230/132/33kV S/S Aux-02 HT is restored.",
+      "full_desc": "Chowmuhani 230/132/33kV S/S Aux-02 HT is restored."
+    },
+    {
+      "time": "10:40 - 13:09",
+      "plant": "BIPTC S/S 20DF21 Forced",
+      "load": "HT Outage",
+      "reason": "Due to Correction work due to tripped",
+      "full_desc": "BIPTC S/S 20DF21 Forced S/D Due to Correction work due to tripped"
+    },
+    {
+      "time": "10:42 - 14:48",
+      "plant": "Shyampur 230/132kV S/S Auto TR-2 HT Project Work",
+      "load": "HT Outage",
+      "reason": "Due to To ensure electric safety  at 33kV aux-2 and respective bay  for installation of new cable trench.",
+      "full_desc": "Shyampur 230/132kV S/S Auto TR-2 HT Project Work S/D Due to To ensure electric safety  at 33kV aux-2 and respective bay  for installation of new cable trench."
+    },
+    {
+      "time": "10:43 - 14:48",
+      "plant": "Shyampur 230/132kV S/S Auto TR-2 LT Project Work",
+      "load": "HT Outage",
+      "reason": "Due to To ensure electric safety  at 33kV aux-2 and respective bay  for installation of new cable trench.",
+      "full_desc": "Shyampur 230/132kV S/S Auto TR-2 LT Project Work S/D Due to To ensure electric safety  at 33kV aux-2 and respective bay  for installation of new cable trench."
+    },
+    {
+      "time": "11:05 - 12:49",
+      "plant": "Sreepur 230/132/33kV S/S 132 kV BUS-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to PTR-01 Bus DS -89B Repair",
+      "full_desc": "Sreepur 230/132/33kV S/S 132 kV BUS-2 Scheduled S/D Due to PTR-01 Bus DS -89B Repair"
+    },
+    {
+      "time": "12:59",
+      "plant": "Cox'sbazar-Dohazari 132 kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Cox'sbazar-Dohazari 132 kV Ckt-2 is restored.",
+      "full_desc": "Cox'sbazar-Dohazari 132 kV Ckt-2 is restored."
+    },
+    {
+      "time": "13:49 - 15:08",
+      "plant": "Sreepur 230/132/33kV S/S 132 kV BUS-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to 107 89A Bus DS Repair",
+      "full_desc": "Sreepur 230/132/33kV S/S 132 kV BUS-1 Scheduled S/D Due to 107 89A Bus DS Repair"
+    },
+    {
+      "time": "14:20 - 15:22",
+      "plant": "Rampur 230/132/33 S/S ATR-01 (706T) LT Forced",
+      "load": "HT Outage",
+      "reason": "Due to OLTC oil filling work",
+      "full_desc": "Rampur 230/132/33 S/S ATR-01 (706T) LT Forced S/D Due to OLTC oil filling work"
+    },
+    {
+      "time": "14:20 - 15:22",
+      "plant": "Rampur 230/132/33 S/S ATR-01 (706T) HT Forced",
+      "load": "HT Outage",
+      "reason": "Due to OLTC oil filling work",
+      "full_desc": "Rampur 230/132/33 S/S ATR-01 (706T) HT Forced S/D Due to OLTC oil filling work"
+    },
+    {
+      "time": "14:45 - 18:30",
+      "plant": "Pabna 132/33kV S/S T-2 HT Forced",
+      "load": "HT Outage",
+      "reason": "Due to 33 kv DS R-Phase Redhot Maintenance work",
+      "full_desc": "Pabna 132/33kV S/S T-2 HT Forced S/D Due to 33 kv DS R-Phase Redhot Maintenance work"
+    },
+    {
+      "time": "16:40",
+      "plant": "Fenchuganj-Sreemangal  132kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Fenchuganj-Sreemangal  132kV Ckt-2 is restored.",
+      "full_desc": "Fenchuganj-Sreemangal  132kV Ckt-2 is restored."
+    },
+    {
+      "time": "16:42",
+      "plant": "Gopalganj(N)-Madaripur   132kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Gopalganj(N)-Madaripur   132kV Ckt-2 is restored.",
+      "full_desc": "Gopalganj(N)-Madaripur   132kV Ckt-2 is restored."
+    },
+    {
+      "time": "16:42",
+      "plant": "Shahjibazar-Sreemangal  132kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Shahjibazar-Sreemangal  132kV Ckt-2 is restored.",
+      "full_desc": "Shahjibazar-Sreemangal  132kV Ckt-2 is restored."
+    },
+    {
+      "time": "16:42",
+      "plant": "Gopalganj(N)-Madaripur   132kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Gopalganj(N)-Madaripur   132kV Ckt-2 is restored.",
+      "full_desc": "Gopalganj(N)-Madaripur   132kV Ckt-2 is restored."
+    },
+    {
+      "time": "17:01",
+      "plant": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) HT",
+      "load": "HT Outage",
+      "reason": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) HT is restored.",
+      "full_desc": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) HT is restored."
+    },
+    {
+      "time": "17:02",
+      "plant": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) LT",
+      "load": "HT Outage",
+      "reason": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) LT is restored.",
+      "full_desc": "Bog-Sherpur 132/33kV S/S Transformer-3 (424T) LT is restored."
+    },
+    {
+      "time": "17:05",
+      "plant": "Gopalganj 400/230/132kV S/S 400kV Bus-01",
+      "load": "HT Outage",
+      "reason": "Gopalganj 400/230/132kV S/S 400kV Bus-01 is restored.",
+      "full_desc": "Gopalganj 400/230/132kV S/S 400kV Bus-01 is restored."
+    },
+    {
+      "time": "17:26",
+      "plant": "Chandraghona-Madunaghat 132 kV Ckt-1",
+      "load": "HT Outage",
+      "reason": "Chandraghona-Madunaghat 132 kV Ckt-1 is restored.",
+      "full_desc": "Chandraghona-Madunaghat 132 kV Ckt-1 is restored."
+    },
+    {
+      "time": "17:40",
+      "plant": "Bogura-Sirajganj 230 kV Ckt-1",
+      "load": "HT Outage",
+      "reason": "Bogura-Sirajganj 230 kV Ckt-1 is restored.",
+      "full_desc": "Bogura-Sirajganj 230 kV Ckt-1 is restored."
+    },
+    {
+      "time": "17:45",
+      "plant": "Hathazari 230/132/33kV S/S MT-01 LT",
+      "load": "HT Outage",
+      "reason": "Hathazari 230/132/33kV S/S MT-01 LT is restored.",
+      "full_desc": "Hathazari 230/132/33kV S/S MT-01 LT is restored."
+    },
+    {
+      "time": "17:45",
+      "plant": "Hathazari 230/132/33kV S/S MT-01 HT",
+      "load": "HT Outage",
+      "reason": "Hathazari 230/132/33kV S/S MT-01 HT is restored.",
+      "full_desc": "Hathazari 230/132/33kV S/S MT-01 HT is restored."
+    },
+    {
+      "time": "17:47 - 20:27",
+      "plant": "Sirajganj-68 MW Solar Park 132kV Ckt-2 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance work",
+      "full_desc": "Sirajganj-68 MW Solar Park 132kV Ckt-2 Scheduled S/D from Sirajganj 132/33kV end Due to Annual Maintenance work"
+    },
+    {
+      "time": "17:47 - 20:27",
+      "plant": "Sirajganj-68 MW Solar Park 132kV Ckt-1 Scheduled",
+      "load": "HT Outage",
+      "reason": "Due to Annual Maintenance work",
+      "full_desc": "Sirajganj-68 MW Solar Park 132kV Ckt-1 Scheduled S/D from Sirajganj 132/33kV end Due to Annual Maintenance work"
+    },
+    {
+      "time": "19:07",
+      "plant": "Aminbazar-Mirpur 132kV Ckt-2",
+      "load": "HT Outage",
+      "reason": "Aminbazar-Mirpur 132kV Ckt-2 is restored.",
+      "full_desc": "Aminbazar-Mirpur 132kV Ckt-2 is restored."
+    },
+    {
+      "time": "02:23 - 02:55",
+      "plant": "Naogaon 230/132/33kV S/S T-3 LT Tripped showing siemens siprotec relays",
+      "load": "32.0MW",
+      "reason": "Due to Naogaon PBS (Rani-Nagar) feeder trip",
+      "full_desc": "Naogaon 230/132/33kV S/S T-3 LT Tripped showing siemens siprotec relays Due to Naogaon PBS (Rani-Nagar) feeder trip"
+    }
+  ],
+  "hourlyLoadData": [
+    {
+      "time": "00:00",
+      "generation": 9740.13,
+      "loadShed": 0.0,
+      "demand": 9740.13
+    },
+    {
+      "time": "01:00",
+      "generation": 9111.29,
+      "loadShed": 0.0,
+      "demand": 9111.29
+    },
+    {
+      "time": "02:00",
+      "generation": 8569.14,
+      "loadShed": 0.0,
+      "demand": 8569.14
+    },
+    {
+      "time": "03:00",
+      "generation": 8254.67,
+      "loadShed": 0.0,
+      "demand": 8254.67
+    },
+    {
+      "time": "04:00",
+      "generation": 7954.72,
+      "loadShed": 0.0,
+      "demand": 7954.72
+    },
+    {
+      "time": "05:00",
+      "generation": 7872.72,
+      "loadShed": 0.0,
+      "demand": 7872.72
+    },
+    {
+      "time": "06:00",
+      "generation": 8269.58,
+      "loadShed": 0.0,
+      "demand": 8269.58
+    },
+    {
+      "time": "07:00",
+      "generation": 9033.28,
+      "loadShed": 0.0,
+      "demand": 9033.28
+    },
+    {
+      "time": "08:00",
+      "generation": 10092.07,
+      "loadShed": 0.0,
+      "demand": 10092.07
+    },
+    {
+      "time": "09:00",
+      "generation": 10466.25,
+      "loadShed": 0.0,
+      "demand": 10466.25
+    },
+    {
+      "time": "10:00",
+      "generation": 10241.14,
+      "loadShed": 0.0,
+      "demand": 10241.14
+    },
+    {
+      "time": "11:00",
+      "generation": 10265.45,
+      "loadShed": 0.0,
+      "demand": 10265.45
+    },
+    {
+      "time": "12:00",
+      "generation": 10848.72,
+      "loadShed": 0.0,
+      "demand": 10848.72
+    },
+    {
+      "time": "13:00",
+      "generation": 11260.55,
+      "loadShed": 32.0,
+      "demand": 11293.55
+    },
+    {
+      "time": "14:00",
+      "generation": 10934.29,
+      "loadShed": 32.0,
+      "demand": 10967.29
+    },
+    {
+      "time": "15:00",
+      "generation": 10372.54,
+      "loadShed": 0.0,
+      "demand": 10372.54
+    },
+    {
+      "time": "16:00",
+      "generation": 10025.54,
+      "loadShed": 10.0,
+      "demand": 10035.54
+    },
+    {
+      "time": "17:00",
+      "generation": 10522.16,
+      "loadShed": 10.0,
+      "demand": 10532.16
+    },
+    {
+      "time": "18:00",
+      "generation": 11847.92,
+      "loadShed": 14.0,
+      "demand": 11862.92
+    },
+    {
+      "time": "18:30",
+      "generation": 11909.02,
+      "loadShed": 0.0,
+      "demand": 11909.02
+    },
+    {
+      "time": "19:00",
+      "generation": 11632.5,
+      "loadShed": 0.0,
+      "demand": 11632.5
+    },
+    {
+      "time": "19:30",
+      "generation": 11501.17,
+      "loadShed": 0.0,
+      "demand": 11501.17
+    },
+    {
+      "time": "20:00",
+      "generation": 11376.33,
+      "loadShed": 0.0,
+      "demand": 11376.33
+    },
+    {
+      "time": "21:00",
+      "generation": 11218.59,
+      "loadShed": 0.0,
+      "demand": 11218.59
+    },
+    {
+      "time": "22:00",
+      "generation": 10714.33,
+      "loadShed": 0.0,
+      "demand": 10714.33
+    },
+    {
+      "time": "23:00",
+      "generation": 10010.66,
+      "loadShed": 0.0,
+      "demand": 10010.66
+    }
+  ],
+  "ewicData": {
+    "corridors": [
+      "Ishurdi-Ghorashal",
+      "Sirajganj-Sreepur",
+      "Gopalganj-Aminbazar"
+    ],
+    "rows": [
+      {
+        "time": "00:00",
+        "mw": [
+          62.0,
+          140.0,
+          1398.0
+        ],
+        "mvar": [
+          -5.0,
+          52.0,
+          132.0
+        ]
+      },
+      {
+        "time": "01:00",
+        "mw": [
+          69.0,
+          148.0,
+          1368.0
+        ],
+        "mvar": [
+          -18.0,
+          34.0,
+          166.0
+        ]
+      },
+      {
+        "time": "02:00",
+        "mw": [
+          60.0,
+          0.0,
+          1170.0
+        ],
+        "mvar": [
+          -16.0,
+          0.0,
+          160.0
+        ]
+      },
+      {
+        "time": "03:00",
+        "mw": [
+          67.0,
+          136.0,
+          1152.0
+        ],
+        "mvar": [
+          -13.0,
+          48.0,
+          172.0
+        ]
+      },
+      {
+        "time": "04:00",
+        "mw": [
+          77.0,
+          160.0,
+          1174.0
+        ],
+        "mvar": [
+          -15.0,
+          40.0,
+          158.0
+        ]
+      },
+      {
+        "time": "05:00",
+        "mw": [
+          80.0,
+          178.0,
+          1166.0
+        ],
+        "mvar": [
+          -16.0,
+          36.0,
+          142.0
+        ]
+      },
+      {
+        "time": "06:00",
+        "mw": [
+          75.0,
+          182.0,
+          1214.0
+        ],
+        "mvar": [
+          -15.0,
+          44.0,
+          178.0
+        ]
+      },
+      {
+        "time": "07:00",
+        "mw": [
+          48.0,
+          134.0,
+          1292.0
+        ],
+        "mvar": [
+          -20.0,
+          40.0,
+          188.0
+        ]
+      },
+      {
+        "time": "08:00",
+        "mw": [
+          39.0,
+          132.0,
+          1414.0
+        ],
+        "mvar": [
+          -22.0,
+          40.0,
+          182.0
+        ]
+      },
+      {
+        "time": "09:00",
+        "mw": [
+          0.0,
+          332.0,
+          1698.0
+        ],
+        "mvar": [
+          0.0,
+          70.0,
+          244.0
+        ]
+      },
+      {
+        "time": "10:00",
+        "mw": [
+          0.0,
+          340.0,
+          1488.0
+        ],
+        "mvar": [
+          0.0,
+          53.0,
+          254.0
+        ]
+      },
+      {
+        "time": "11:00",
+        "mw": [
+          0.0,
+          340.0,
+          1654.0
+        ],
+        "mvar": [
+          0.0,
+          98.0,
+          340.0
+        ]
+      },
+      {
+        "time": "12:00",
+        "mw": [
+          0.0,
+          360.0,
+          1794.0
+        ],
+        "mvar": [
+          0.0,
+          104.0,
+          384.0
+        ]
+      },
+      {
+        "time": "13:00",
+        "mw": [
+          0.0,
+          350.0,
+          1898.0
+        ],
+        "mvar": [
+          0.0,
+          112.0,
+          360.0
+        ]
+      },
+      {
+        "time": "14:00",
+        "mw": [
+          0.0,
+          198.0,
+          1798.0
+        ],
+        "mvar": [
+          0.0,
+          108.0,
+          316.0
+        ]
+      },
+      {
+        "time": "15:00",
+        "mw": [
+          0.0,
+          346.0,
+          1750.0
+        ],
+        "mvar": [
+          0.0,
+          102.0,
+          362.0
+        ]
+      },
+      {
+        "time": "16:00",
+        "mw": [
+          0.0,
+          334.0,
+          1762.0
+        ],
+        "mvar": [
+          0.0,
+          94.0,
+          344.0
+        ]
+      },
+      {
+        "time": "17:00",
+        "mw": [
+          0.0,
+          316.0,
+          1766.0
+        ],
+        "mvar": [
+          0.0,
+          78.0,
+          270.0
+        ]
+      },
+      {
+        "time": "18:00",
+        "mw": [
+          54.0,
+          156.0,
+          1640.0
+        ],
+        "mvar": [
+          -3.0,
+          68.0,
+          190.0
+        ]
+      },
+      {
+        "time": "18:30",
+        "mw": [
+          60.0,
+          162.0,
+          1648.0
+        ],
+        "mvar": [
+          -2.0,
+          66.0,
+          190.0
+        ]
+      },
+      {
+        "time": "19:00",
+        "mw": [
+          62.0,
+          178.0,
+          1662.0
+        ],
+        "mvar": [
+          -1.0,
+          76.0,
+          196.0
+        ]
+      },
+      {
+        "time": "19:30",
+        "mw": [
+          65.0,
+          190.0,
+          1706.0
+        ],
+        "mvar": [
+          -1.0,
+          76.0,
+          194.0
+        ]
+      },
+      {
+        "time": "20:00",
+        "mw": [
+          70.0,
+          198.0,
+          1696.0
+        ],
+        "mvar": [
+          -1.0,
+          72.0,
+          214.0
+        ]
+      },
+      {
+        "time": "21:00",
+        "mw": [
+          69.0,
+          194.0,
+          1662.0
+        ],
+        "mvar": [
+          1.0,
+          76.0,
+          214.0
+        ]
+      },
+      {
+        "time": "22:00",
+        "mw": [
+          68.0,
+          184.0,
+          1520.0
+        ],
+        "mvar": [
+          1.0,
+          68.0,
+          210.0
+        ]
+      },
+      {
+        "time": "23:00",
+        "mw": [
+          76.0,
+          190.0,
+          1492.0
+        ],
+        "mvar": [
+          -2.0,
+          45.0,
+          208.0
+        ]
+      }
+    ],
+    "circuits": [
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-1",
+        "direction": "Export",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-2",
+        "direction": "Export",
+        "energyKwh": 993600.0
+      },
+      {
+        "circuit": "Ishurdi-Ghorashal Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-1",
+        "direction": "Export",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-2",
+        "direction": "Export",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Sirajganj-Sreepur Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-1",
+        "direction": "Export",
+        "energyKwh": 18480000.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-1",
+        "direction": "Import",
+        "energyKwh": 0.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-2",
+        "direction": "Export",
+        "energyKwh": 18510000.0
+      },
+      {
+        "circuit": "Gopalganj-Aminbazar Ckt-2",
+        "direction": "Import",
+        "energyKwh": 0.0
+      }
+    ],
+    "totals": {
+      "export": 37983600.0,
+      "import": 0.0
+    },
+    "checks": [
+      {
+        "scope": "Sirajganj-Sreepur",
+        "message": "Sirajganj-Sreepur: the curve integrates to 5.25 MKWh, but its circuits are metered at 0 kWh."
+      }
+    ]
+  },
+  "gasProductionData": [
+    {
+      "company": "BGFCL (Titas, Habiganj, Bakhrabad)",
+      "fields": 5,
+      "gas": 481.8,
+      "condensate": 477.4,
+      "share": 19.5
+    },
+    {
+      "company": "SGFL (Sylhet, Rashidpur, Kailashtila)",
+      "fields": 5,
+      "gas": 139.2,
+      "condensate": 613.4,
+      "share": 5.6
+    },
+    {
+      "company": "BAPEX (Shahbazpur, Srikail, Begumganj)",
+      "fields": 9,
+      "gas": 106.9,
+      "condensate": 40.0,
+      "share": 4.3
+    },
+    {
+      "company": "Chevron (Bibiyana, Jalalabad, Moulavibazar)",
+      "fields": 3,
+      "gas": 810.7,
+      "condensate": 4270.2,
+      "share": 32.8
+    },
+    {
+      "company": "Tullow (Bangora)",
+      "fields": 1,
+      "gas": 29.7,
+      "condensate": 90.0,
+      "share": 1.2
+    },
+    {
+      "company": "RPGCL (R-LNG Import / LNG Terminal)",
+      "fields": 0,
+      "gas": 903.4,
+      "condensate": 0.0,
+      "share": 36.5
+    }
+  ],
+  "gasDistributionData": [
+    {
+      "company": "TGTDCL (Dhaka & Mymensingh)",
+      "power": 199.1,
+      "fertilizer": 69.8,
+      "others": 1108.6,
+      "total": 1377.5
+    },
+    {
+      "company": "BGDCL (Cumilla & Sylhet)",
+      "power": 190.5,
+      "fertilizer": 0.0,
+      "others": 87.0,
+      "total": 277.6
+    },
+    {
+      "company": "KGDCL (Chattogram)",
+      "power": 35.0,
+      "fertilizer": 95.1,
+      "others": 157.6,
+      "total": 287.8
+    },
+    {
+      "company": "JGTDSL (Sylhet region)",
+      "power": 193.7,
+      "fertilizer": 39.2,
+      "others": 118.6,
+      "total": 351.5
+    },
+    {
+      "company": "PGCL (Rajshahi & Rangpur)",
+      "power": 33.1,
+      "fertilizer": 0.0,
+      "others": 35.2,
+      "total": 68.2
+    },
+    {
+      "company": "SGCL (Barishal & Khulna)",
+      "power": 85.9,
+      "fertilizer": 0.0,
+      "others": 7.1,
+      "total": 93.0
+    }
+  ],
+  "sourceFiles": {
+    "pgcb": "Daily Report 16-12-2026.xlsx",
+    "petrobangla": "Daily-Gas-Intake-Offtake-Report (16.12.26).pdf"
+  },
+  "observationWindows": {
+    "timezone": "+06:00",
+    "pgcb": {
+      "unit": "energy day",
+      "start": "2026-12-15T00:00:00+06:00",
+      "end": "2026-12-16T00:00:00+06:00",
+      "filedAs": "2026-12-16",
+      "sourceFile": "Daily Report 16-12-2026.xlsx"
+    },
+    "petrobangla": {
+      "unit": "gas day",
+      "start": "2026-12-15T08:00:00+06:00",
+      "end": "2026-12-16T08:00:00+06:00",
+      "filedAs": "2026-12-16",
+      "publishedLabel": "15-16 Dec, 2026",
+      "period": "8.00 to 8.00",
+      "sourceFile": "Daily-Gas-Intake-Offtake-Report (16.12.26).pdf"
+    }
+  },
+  "forecast": {
+    "maxDemandEveningMw": 11810.0,
+    "maxDemandDayMw": 11420.0,
+    "maxGenEveningMw": 11810.0,
+    "totalEnergyGenMkwh": 261.38286,
+    "maxTempC": 23.0,
+    "totalLoadShedMw": 0.0,
+    "hourly": [
+      {
+        "time": "00:00",
+        "generationMw": 10030.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10030.0
+      },
+      {
+        "time": "01:00",
+        "generationMw": 9380.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9380.0
+      },
+      {
+        "time": "02:00",
+        "generationMw": 8780.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8780.0
+      },
+      {
+        "time": "03:00",
+        "generationMw": 8490.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8490.0
+      },
+      {
+        "time": "04:00",
+        "generationMw": 8190.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8190.0
+      },
+      {
+        "time": "05:00",
+        "generationMw": 7960.0,
+        "loadShedMw": 0.0,
+        "demandMw": 7960.0
+      },
+      {
+        "time": "06:00",
+        "generationMw": 8480.0,
+        "loadShedMw": 0.0,
+        "demandMw": 8480.0
+      },
+      {
+        "time": "07:00",
+        "generationMw": 9180.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9180.0
+      },
+      {
+        "time": "08:00",
+        "generationMw": 10080.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10080.0
+      },
+      {
+        "time": "09:00",
+        "generationMw": 10550.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10550.0
+      },
+      {
+        "time": "10:00",
+        "generationMw": 10620.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10620.0
+      },
+      {
+        "time": "11:00",
+        "generationMw": 10820.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10820.0
+      },
+      {
+        "time": "12:00",
+        "generationMw": 11420.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11420.0
+      },
+      {
+        "time": "13:00",
+        "generationMw": 11590.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11590.0
+      },
+      {
+        "time": "14:00",
+        "generationMw": 10710.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10710.0
+      },
+      {
+        "time": "15:00",
+        "generationMw": 9970.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9970.0
+      },
+      {
+        "time": "16:00",
+        "generationMw": 9890.0,
+        "loadShedMw": 0.0,
+        "demandMw": 9890.0
+      },
+      {
+        "time": "17:00",
+        "generationMw": 10580.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10580.0
+      },
+      {
+        "time": "18:00",
+        "generationMw": 11680.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11680.0
+      },
+      {
+        "time": "18:30",
+        "generationMw": 11810.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11810.0
+      },
+      {
+        "time": "19:00",
+        "generationMw": 11610.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11610.0
+      },
+      {
+        "time": "19:30",
+        "generationMw": 11440.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11440.0
+      },
+      {
+        "time": "20:00",
+        "generationMw": 11170.0,
+        "loadShedMw": 0.0,
+        "demandMw": 11170.0
+      },
+      {
+        "time": "21:00",
+        "generationMw": 10990.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10990.0
+      },
+      {
+        "time": "22:00",
+        "generationMw": 10580.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10580.0
+      },
+      {
+        "time": "23:00",
+        "generationMw": 10010.0,
+        "loadShedMw": 0.0,
+        "demandMw": 10010.0
+      }
+    ],
+    "issuedAt": "2026-12-15T08:41:00+06:00",
+    "areaLoadShedMw": {
+      "Dhaka": 0.0,
+      "Chattogram": 0.0,
+      "Cumilla": 0.0,
+      "Mymensingh": 0.0,
+      "Sylhet": 0.0,
+      "Khulna": 0.0,
+      "Barishal": 0.0,
+      "Rajshahi": 0.0,
+      "Rangpur": 0.0
+    },
+    "issuedOn": "2026-12-14",
+    "issuedIn": "Daily Report 15-12-2026",
+    "targetDay": "2026-12-15",
+    "layout": "scenario",
+    "issuedFrom": "source-copy"
+  }
+}
