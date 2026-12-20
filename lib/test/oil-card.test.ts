@@ -144,10 +144,23 @@ describe('the fuel-price card', () => {
   });
 
   it('says a month EMRD has not ruled on is awaited, never carried forward silently', () => {
-    const last = EMRD_FUEL_MONTHS.at(-1)!.month; // 2026-11
+    const last = EMRD_FUEL_MONTHS.at(-1)!.month; // 2026-12
     const [y, mo] = last.split('-').map(Number);
     const next = new Date(Date.UTC(mo === 12 ? y + 1 : y, mo === 12 ? 0 : mo, 2, 6));
-    expect(buildOilCardModel(ROWS, { now: next }).pump.chip).toBe('EMRD · November rate · awaiting December notice');
+    expect(buildOilCardModel(ROWS, { now: next }).pump.chip).toBe('EMRD · December rate · awaiting January notice');
+  });
+
+  it("reads December from EMRD's 30 Nov memo, and November days still from November's", () => {
+    const pump = (day: string) => buildOilCardModel(ROWS, { day }).pump;
+    expect(pump('2026-12-20').chip).toBe('EMRD · December rate');
+    expect(pump('2026-12-01').chip).toBe('EMRD · December rate');
+    expect(pump('2026-11-30').chip).toBe('EMRD · November rate');
+    expect(pump('2026-12-20').tiles.map((t) => [t.name, t.value, t.state])).toEqual([
+      ['Diesel', 135, 'unchanged'],
+      ['Kerosene', 155, 'unchanged'],
+      ['Petrol', 160, 'unchanged'],
+      ['Octane', 165, 'unchanged'],
+    ]);
   });
 
   it('carries the triangle by sign and keeps the figure unsigned', () => {
