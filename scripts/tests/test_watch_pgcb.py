@@ -29,7 +29,7 @@ class WatchPgcb(unittest.TestCase):
         self.served: dict[int, date] = {}
         self.asked: list[int] = []
 
-        def fetch(fid, dest_dir=None):
+        def fetch(fid, dest_dir=None, timeout=3):
             self.asked.append(fid)
             return Path(str(fid)) if fid in self.served else None
 
@@ -39,10 +39,55 @@ class WatchPgcb(unittest.TestCase):
             (download, 'report_energy_dates', lambda p: (None, self.served[int(p.name)])),
             (download, 'archive_workbook', lambda src, d: src),
             (watch_sources, '_ERP_SEEN', {}),
+            (download, 'find_archived_workbook', lambda d: None),
+            (download, 'try_pgcb_legacy', lambda d: None),
+            (download, 'fetch', self.page),
+            (download, '_PGCB_INDEX', None),
         ):
             patch = mock.patch.object(target, name, value)
             patch.start()
             self.addCleanup(patch.stop)
+
+    listing: str | None = None
+
+    def page(self, url, timeout=3):
+        if self.listing is None:
+            raise OSError('unreachable')
+        return self.listing.encode()
+
+    def list_reports(self, rows):
+        """Rows as the page prints them: a report dated D covers energy day D-1."""
+        self.listing = '<tr><th>SL</th></tr>' + ''.join(
+            f'<tr><td>1</td><td>Daily Report {d:02d}-12-2026</td><td>{d:02d}-12-2026</td>'
+            f'<td><a href="https://erp.powergrid.gov.bd/web/files/download?location=erp%2Fweb%2Freport_docs%2F{fid}.xlsx'
+            f'&title=Daily%20Report%20{d:02d}-12-2026">x</a></td></tr>'
+            for d, fid in rows.items()
+        )
+
+    def test_follows_the_list_when_pgcb_jumps_its_numbering(self):
+        # 2026-12-20: 5231 was followed by 6302, and five posted days read as absent.
+        self.list_reports({19: 6306, 18: 6305, 17: 6304, 16: 6303, 15: 6302, 13: 5230})
+        self.served.update({6302 + i: date(2026, 12, 14 + i) for i in range(5)})
+        for d in range(14, 19):
+            self.assertEqual(watch_sources.pgcb_has(date(2026, 12, d)), f"on PGCB's report list (id {6288 + d})")
+        self.assertEqual(download.probe_erp_for_energy(date(2026, 12, 18))[1], 6306)
+
+    def test_a_listed_file_that_states_another_day_is_refused(self):
+        self.list_reports({15: 6302})
+        self.served[6302] = date(2026, 12, 13)
+        self.assertIsNone(watch_sources.pgcb_has(date(2026, 12, 14)))
+        self.assertIn('states another day', watch_sources.pgcb_absence(date(2026, 12, 14)))
+
+    def test_an_unreadable_list_is_not_reported_as_not_posted(self):
+        self.assertIn('could not be read', watch_sources.pgcb_absence(date(2026, 12, 14)))
+        self.listing = '<html>login</html>'
+        self.assertIn('could not be read', watch_sources.pgcb_absence(date(2026, 12, 14)))
+        self.list_reports({13: 5230})
+        self.assertIn('newest there is dated 2026-12-13', watch_sources.pgcb_absence(date(2026, 12, 14)))
+
+    def test_falls_back_to_ids_when_the_list_is_unreachable(self):
+        self.served[5232] = date(2026, 12, 14)
+        self.assertEqual(watch_sources.pgcb_has(date(2026, 12, 14)), 'posted on the ERP (id 5232)')
 
     def has(self, day):
         return watch_sources._erp_has(date(2026, 12, day), date(2026, 12, day + 1))

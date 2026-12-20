@@ -150,6 +150,7 @@ def pgcb_has(day: date) -> str | None:
     from daily_extractor.config import energy_to_report_date
     from daily_extractor.download import (
         archive_workbook,
+        fetch_listed_report,
         find_archived_workbook,
         report_energy_dates,
         try_pgcb_legacy,
@@ -161,6 +162,11 @@ def pgcb_has(day: date) -> str | None:
     if book is not None:
         return f"workbook already held ({book.name})"
 
+    listed = fetch_listed_report(day)
+    if listed is not None:
+        archive_workbook(listed[0], report_date)
+        return f"on PGCB's report list (id {listed[1]})"
+
     legacy = try_pgcb_legacy(report_date)
     if legacy is not None:
         try:
@@ -171,6 +177,19 @@ def pgcb_has(day: date) -> str | None:
             pass
 
     return _erp_has(day, report_date)
+
+
+def pgcb_absence(day: date) -> str:
+    """Why a day is missing. "Not posted" is claimed only when PGCB's list was read."""
+    from daily_extractor.config import energy_to_report_date
+    from daily_extractor.download import pgcb_report_index
+
+    index = pgcb_report_index()
+    if index is None:
+        return "PGCB's report list could not be read — unknown whether it is posted"
+    if energy_to_report_date(day).isoformat() in index:
+        return "PGCB lists it, but the file could not be fetched or states another day"
+    return f"not on PGCB's report list (newest there is dated {max(index)})"
 
 
 # What each ERP id turned out to hold this tick: its energy day, or None for no
@@ -310,7 +329,7 @@ def main() -> int:
             consider(day.isoformat(), "pgcb", where)
             queued_grid.add(day.isoformat())
         else:
-            notes.append(f"{day}: PGCB has not posted it yet")
+            notes.append(f"{day}: {pgcb_absence(day)}")
 
     # Petrobangla, asked independently: a window filed late still belongs to the
     # day it opened on, however far back that day now is.

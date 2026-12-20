@@ -63,7 +63,7 @@ def report_energy_dates(path: Path) -> tuple[date | None, date | None]:
     return report + timedelta(days=1), report
 
 
-def download_erp_by_id(fid: int, dest_dir: Path | None = None) -> Path | None:
+def download_erp_by_id(fid: int, dest_dir: Path | None = None, timeout: int = 3) -> Path | None:
     dest_dir = dest_dir or SCRATCH_DOWNLOADS
     dest_dir.mkdir(parents=True, exist_ok=True)
     for ext in ("xlsx", "xlsm", "xls"):
@@ -79,7 +79,7 @@ def download_erp_by_id(fid: int, dest_dir: Path | None = None) -> Path | None:
         loc = urllib.parse.quote(f"erp/web/report_docs/{fid}.{ext}", safe="")
         url = f"https://erp.powergrid.gov.bd/web/files/download?location={loc}&title=Daily"
         try:
-            data = fetch(url)
+            data = fetch(url, timeout=timeout)
             if data[:2] != b"PK" or len(data) < 20000:
                 continue
             _write_atomic(dest, data)
@@ -110,6 +110,64 @@ def _write_atomic(dest: Path, data: bytes) -> None:
     tmp = dest.with_name(dest.name + ".part")
     tmp.write_bytes(data)
     tmp.replace(dest)
+
+
+# The "Daily Operation Report" list PGCB's own site links to. The token is part
+# of the URL the portal issues; it is stable and public.
+PGCB_LISTING = (
+    "https://erp.powergrid.gov.bd/w/report/"
+    "eyJpdiI6IldsU2ZQTGkvbkRnQU9FMjZ5UHhmeGc9PSIsInZhbHVlIjoiQzhONVl5ZGxRY3E3T3ZVNCtLZGt1"
+    "Zz09IiwibWFjIjoiN2JiNTI5MzNhOWIxZDVjY2NkMmFlZWU4ZDU1N2I4OWZlYjNlZWM1ZGU4NzRiNWU4ZjQ3"
+    "ZDc1ODRlMTk3MDc0YyIsInRhZyI6IiJ9/show_report"
+)
+_PGCB_INDEX: dict[str, int] | None = None
+
+
+def pgcb_report_index() -> dict[str, int] | None:
+    """Report date -> file id, from the first page (15 reports) of PGCB's list.
+
+    None when the list could not be read, which is not the same as a report not
+    being there. Asked once per process.
+
+    This is the only thing that says what PGCB has posted. Until 2026-12-20 the
+    daily path guessed ids upward from the last one held; PGCB then went from
+    5231 to 6302, and five posted reports were logged as "not posted yet" for
+    days while this page listed all of them.
+    """
+    global _PGCB_INDEX
+    if _PGCB_INDEX is None:
+        try:
+            doc = fetch(PGCB_LISTING, timeout=30).decode("utf-8", errors="ignore")
+        except Exception:  # noqa: BLE001 — the caller is told, and falls back to ids
+            return None
+        index: dict[str, int] = {}
+        for row in re.findall(r"<tr\b.*?</tr>", doc, re.S):
+            fid = re.search(r"report_docs(?:%2F|/)(\d+)\.xls", row, re.I)
+            day = re.search(r"(\d{2})-(\d{2})-(\d{4})", re.sub(r"<[^>]+>", " ", row))
+            if fid and day:
+                dd, mm, yyyy = day.groups()
+                index.setdefault(f"{yyyy}-{mm}-{dd}", int(fid.group(1)))
+        if not index:  # a login or error page, or a new layout
+            return None
+        _PGCB_INDEX = index
+    return _PGCB_INDEX
+
+
+def fetch_listed_report(energy: date) -> tuple[Path, int] | None:
+    """The workbook PGCB lists for this energy day, if its own header agrees."""
+    fid = (pgcb_report_index() or {}).get(energy_to_report_date(energy).isoformat())
+    if fid is None:
+        return None
+    path = download_erp_by_id(fid, timeout=60)  # known to exist, so worth waiting for
+    if path is None:
+        return None
+    try:
+        if report_energy_dates(path)[1] != energy:
+            return None
+    except Exception:  # noqa: BLE001 — listed but unreadable is not a usable report
+        return None
+    remember_erp_id(energy, fid)
+    return path, fid
 
 
 def known_erp_ids() -> dict[str, int]:
@@ -156,7 +214,10 @@ def remember_erp_id(energy: date, fid: int) -> None:
 
 
 def probe_erp_for_energy(energy: date, start_id: int | None = None) -> tuple[Path | None, int | None]:
-    """Scan sequential ERP IDs near the last known map entry."""
+    """PGCB's own list first; then scan ERP ids near the last known entry."""
+    listed = fetch_listed_report(energy)
+    if listed:
+        return listed
     iso = energy.isoformat()
     known = known_erp_ids()
     if iso in known:

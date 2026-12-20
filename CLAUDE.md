@@ -746,9 +746,10 @@ Two properties matter more than the cadence:
 
 - **Cost.** Petrobangla is one fetch of its listing, which names every report it serves.
   PGCB costs *nothing at all* while the newest energy day is already held; only a missing
-  day makes it reach out, and then in order of cost — held workbook store, pgcb.gov.bd's
-  own URL, then the ERP ids just above the newest day held (its id is recorded, so the
-  estimate no longer drifts; fixed 2026-12-19, when it had drifted 11 ids). Not `probe_erp_for_energy`, which widens its slack
+  day makes it reach out, and then in order of cost — held workbook store,
+  then PGCB's own report list (`pgcb_report_index`, authoritative since 2026-12-20, when the
+  file ids jumped 5231 → 6302 and five posted days were logged as not posted), then
+  pgcb.gov.bd's legacy URL and the ids just above the newest day held. Not `probe_erp_for_energy`, which widens its slack
   with distance and pulls dozens of workbooks: right for a backfill, indefensible every
   quarter hour. Whatever it fetches while asking is filed, so the chain that follows reads
   it off disk. (`download.py`'s `PGCB_SOURCE_DIRS` honours `ESB_PGCB_ARCHIVE` for that

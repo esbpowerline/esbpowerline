@@ -47,14 +47,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from parse_daily_reports import parse_date_from_filename  # noqa: E402
 
-# The report listing PGCB's own site links to. The token is part of the URL the
-# portal issues; it is stable and public, and appears verbatim on pgcb.gov.bd.
-LISTING = (
-    "https://erp.powergrid.gov.bd/w/report/"
-    "eyJpdiI6IldsU2ZQTGkvbkRnQU9FMjZ5UHhmeGc9PSIsInZhbHVlIjoiQzhONVl5ZGxRY3E3T3ZVNCtLZGt1"
-    "Zz09IiwibWFjIjoiN2JiNTI5MzNhOWIxZDVjY2NkMmFlZWU4ZDU1N2I4OWZlYjNlZWM1ZGU4NzRiNWU4ZjQ3"
-    "ZDc1ODRlMTk3MDc0YyIsInRhZyI6IiJ9/show_report"
-)
+# The report listing PGCB's own site links to, shared with the daily path.
+from daily_extractor.download import PGCB_LISTING as LISTING  # noqa: E402
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/140.0 Safari/537.36"
 
 # Where a held copy counts as already-archived. Source stores first, matching
