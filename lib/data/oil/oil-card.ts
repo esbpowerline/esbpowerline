@@ -11,7 +11,8 @@
  *   reads the instrument in force on P, never today's price. Each tile says
  *   whether that month's instrument moved the price, and when it last moved.
  *   A month EMRD had not ruled on is said to be awaited, never filled from the
- *   month before.
+ *   month before. Months come from administered-prices.ts and from the memos
+ *   the Pi confirms as unchanged (lib/data/tariff/fuel-notices.ts).
  * - **World prices** are futures settlements (lib/data/oil/futures.ts). A card
  *   for P is what an editor in Dhaka could have published that day: the last
  *   session New York had settled before P began, i.e. on or before P − 1, and
@@ -26,12 +27,12 @@
  */
 import { downloadStamp } from '@/lib/data/grid/export-datestamp';
 import {
-  EMRD_FUEL_MONTHS,
   FIRST_FUEL_CARD_DAY,
   LAST_FUEL_CHANGE,
   type FuelId,
   type FuelMonthRate,
 } from '@/lib/data/tariff/administered-prices';
+import { fuelRecord, type FuelRecord, type StoredFuelNotice } from '@/lib/data/tariff/fuel-notices';
 import { buildWorldRows, minusDays, type Settlement } from '@/lib/data/oil/futures';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -145,22 +146,26 @@ export function cardableDays(settlements: Settlement[], today: string): string[]
   return out;
 }
 
-function rateFor(day: string): { inForce: FuelMonthRate | undefined; ruled: FuelMonthRate | undefined } {
-  const inForce = [...EMRD_FUEL_MONTHS].reverse().find((r) => r.instrument.effectiveFrom <= day);
-  const ruled = EMRD_FUEL_MONTHS.find((r) => r.month === day.slice(0, 7));
+function rateFor(day: string, { months }: FuelRecord): { inForce: FuelMonthRate | undefined; ruled: FuelMonthRate | undefined } {
+  const inForce = [...months].reverse().find((r) => r.instrument.effectiveFrom <= day);
+  const ruled = months.find((r) => r.month === day.slice(0, 7));
   return { inForce, ruled };
 }
 
 export function buildOilCardModel(
   settlements: Settlement[],
-  opts: { day?: string; now?: Date } = {},
+  opts: { day?: string; now?: Date; notices?: readonly StoredFuelNotice[] } = {},
 ): OilCardModel {
   const day = opts.day ?? dhakaToday(opts.now);
   const month = day.slice(0, 7);
 
-  const { inForce, ruled } = rateFor(day);
+  const record = fuelRecord(opts.notices);
+  const { inForce, ruled } = rateFor(day, record);
+  // A price notice no one has read yet may have changed the price: say so
+  // rather than print the old figure as settled.
+  const unread = record.openFrom.some((from) => from <= day && (!inForce || from > inForce.instrument.effectiveFrom));
   const chip = ruled
-    ? `EMRD · ${monthName(month)} rate`
+    ? `EMRD · ${monthName(month)} rate${unread ? ' · awaiting price-change notice' : ''}`
     : inForce
       ? `EMRD · ${monthName(inForce.month)} rate · awaiting ${monthName(month)} notice`
       : `EMRD · awaiting ${monthName(month)} notice`;

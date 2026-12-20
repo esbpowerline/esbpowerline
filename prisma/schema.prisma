@@ -1219,3 +1219,35 @@ model OilFuturesSettlement {
   @@unique([contract, tradeDate, source])
   @@index([series, tradeDate])
 }
+
+/// EMRD's monthly fuel-price memos as the Pi reads them, for the fuel-price
+/// card. Only a memo that keeps the held prices unchanged is ever `confirmed`
+/// without a person (lib/data/tariff/emrd-notice.ts); anything else is `held`
+/// and the card says it is waiting. Instruments a person has read live in
+/// lib/data/tariff/administered-prices.ts and win over these rows.
+model FuelPriceNotice {
+  id String @id @default(cuid())
+
+  /// The PDF's address, or `bpc:<date>` for a change seen on BPC's page.
+  key           String   @unique
+  /// confirmed | held | cleared
+  state         String
+  title         String
+  /// `YYYY-MM`, from the title.
+  month         String?
+  memoNo        String?
+  issuedOn      DateTime @db.Date
+  /// First day it applies to.
+  effectiveFrom DateTime @db.Date
+  diesel        Decimal? @db.Decimal(8, 2)
+  octane        Decimal? @db.Decimal(8, 2)
+  petrol        Decimal? @db.Decimal(8, 2)
+  kerosene      Decimal? @db.Decimal(8, 2)
+  /// Why it is held, in words.
+  reason        String?
+  sha256        String?
+  /// Whether BPC's page showed the same prices; null when it could not be read.
+  bpcAgreed     Boolean?
+  firstSeenAt   DateTime @default(now())
+  checkedAt     DateTime
+}

@@ -169,6 +169,14 @@ EMRD's monthly decision under the 2024 automatic formula — look on emrd.gov.bd
 not BERC's page. `/lpg-price` carries BERC's monthly LPG notifications from October 2025
 (`lib/data/tariff/berc-lpg.ts`); each new month is one scan read and one row, and the tests pin
 its arithmetic. Evidence manifests: `evidence/fuel/`, `evidence/lpg/`, `evidence/tariff/`.
+**EMRD's monthly memo is read by the Pi** (`pi-fuel.sh` every four hours → `scripts/ingest-emrd-fuel.ts` →
+table `FuelPriceNotice`, migration 0028): a memo that keeps the held prices unchanged, with every figure
+restated and equal, goes on the CMS fuel card by itself. A price change, a gazette (Bijoy fonts) or anything
+that does not read cleanly is `held`: Telegram says so once and the card says "awaiting … notice". Close it by
+reading the document and adding the instrument to `administered-prices.ts` (also `LAST_FUEL_CHANGE`, which the
+homepage strip's prices go with) and `evidence/fuel/manifest.json`. BPC's price page is the cross-check and
+catches a mid-month change. The rule is `reasonsToHold` in `lib/data/tariff/emrd-notice.ts`; do not loosen it
+to publish a new number without a person.
 Macro Trends' tariff-vs-cost chart reads BPDB's audited accounts (`macro/tariff.ts` over
 `bpdb-annual-accounts.ts`, FY 2016-17 to 2022-23; tariff only where BPDB printed it) — the
 hand-typed 2010–2026 series and its 8.39 are gone, as is the policy library's 3 June line.
