@@ -222,11 +222,11 @@ export default async function Home() {
                 />
               </Link>
 
+              <TitasGasWatch />
+
               {panelFlags.importantLinks && <ImportantLinks data={resolveImportantLinks(settings)} />}
 
               {panelFlags.policyFramework && <PolicyFramework policies={resolvePolicies(settings)} />}
-
-              <TitasGasWatch />
             </aside>
           </div>
 
